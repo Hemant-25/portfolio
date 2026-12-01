@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hemant Bansal · Software Engineer @ Commvault</title>
-  <meta name="description" content="Portfolio of Hemant Bansal - Software Engineer at Commvault, IIT Jodhpur Computer Science graduate. Systems, cloud indexing mechanisms, and distributed backend architectures.">
+  <title>Hemant Bansal · Software Engineer</title>
+  <meta name="description" content="Hemant Bansal — Software Engineer at Commvault, IIT Jodhpur Computer Science '24. Distributed indexing mechanisms, cloud endpoint playback, and systems engineering.">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -19,44 +19,35 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            brand: {
-              50: '#FAF5FF',
-              100: '#F3E8FF',
-              200: '#E9D5FF',
+            accent: {
               300: '#D8B4FE',
               400: '#C084FC',
               500: '#A855F7',
               600: '#9333EA',
-              700: '#7E22CE',
-              800: '#6B21A8',
-              900: '#581C87',
-              950: '#3B0764',
+            }
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
             },
-            obsidian: {
-              bg: '#0A0B10',
-              card: '#12131A',
-              cardHover: '#181924',
-              border: 'rgba(255, 255, 255, 0.08)',
-              borderHover: 'rgba(168, 85, 247, 0.35)',
-              muted: '#71717A',
+            marqueeReverse: {
+              '0%': { transform: 'translateX(-50%)' },
+              '100%': { transform: 'translateX(0)' },
+            },
+            floatSoft: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-4px)' },
             }
           },
           animation: {
-            'float': 'float 3.5s ease-in-out infinite',
-            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-5px)' },
-            },
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
-              '50%': { opacity: '0.6', transform: 'scale(1.05)' },
-            }
+            'marquee': 'marquee 32s linear infinite',
+            'marquee-reverse': 'marqueeReverse 36s linear infinite',
+            'float-soft': 'floatSoft 4s ease-in-out infinite',
           }
         }
       }
@@ -64,1080 +55,965 @@
   </script>
 
   <style>
-    /* Sleek minimal scrollbar */
+    html, body {
+      background-color: #0a0a0a;
+      color: #fafafa;
+      cursor: auto;
+    }
+
+    /* Minimal dark scrollbar */
     ::-webkit-scrollbar {
-      width: 7px;
+      width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: transparent;
+      background: #0a0a0a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #3F3F46;
+      background: #262626;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #71717A;
+      background: #404040;
     }
 
-    /* Infinite continuous moving skills ticker */
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @keyframes marquee-reverse {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
-    }
-
+    /* Marquee tracks */
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 34s linear infinite;
+      animation: marquee 32s linear infinite;
     }
     .marquee-track-reverse {
       display: flex;
       width: max-content;
-      animation: marquee-reverse 38s linear infinite;
+      animation: marqueeReverse 36s linear infinite;
     }
-    .marquee-track:hover,
-    .marquee-track-reverse:hover {
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:hover .marquee-track-reverse {
       animation-play-state: paused;
     }
 
-    /* Aesthetic pill tags */
-    .aesthetic-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 500;
-      white-space: nowrap;
-      background: rgba(18, 19, 26, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #D4D4D8;
-      backdrop-filter: blur(8px);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: default;
+    /* Floating dock icon hover lift (subtle, standard pointer) */
+    .dock-item {
+      transform-origin: bottom center;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-    .aesthetic-chip:hover {
-      border-color: rgba(168, 85, 247, 0.5);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px -3px rgba(168, 85, 247, 0.25);
+    .dock-item:hover {
+      transform: translateY(-3px) scale(1.1);
     }
 
-    /* Refined card style */
-    .card-glass {
-      background: rgba(18, 19, 26, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      transition: all 0.25s ease;
+    /* Rotating role transition */
+    .role-fade {
+      transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
     }
-    .card-glass:hover {
-      border-color: rgba(168, 85, 247, 0.3);
-      box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.12);
+    .role-hidden {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(3px);
     }
 
-    /* Terminal shadow */
-    .terminal-shadow {
-      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(168, 85, 247, 0.15);
+    /* Card surface matching mohanx.in neutral-900 / #171717 aesthetic */
+    .editorial-card {
+      background-color: #141414;
+      border: 1px solid #262626;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .editorial-card:hover {
+      border-color: rgba(168, 85, 247, 0.4);
+      background-color: #171717;
     }
   </style>
 </head>
-<body class="bg-obsidian-bg text-zinc-100 font-sans antialiased min-h-screen relative selection:bg-brand-500/30 selection:text-brand-200 transition-colors duration-300">
+<body class="bg-[#0a0a0a] text-neutral-100 font-sans antialiased min-h-screen selection:bg-purple-500/30 selection:text-purple-200">
 
-  <!-- Subtle ambient purple radial glow -->
-  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-brand-600/10 rounded-full blur-[140px] pointer-events-none -z-10 animate-pulse-glow"></div>
-  <div class="fixed bottom-0 right-1/4 w-[500px] h-[350px] bg-brand-800/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+  <!-- Minimal Top Header Bar -->
+  <header class="max-w-3xl mx-auto px-4 sm:px-5 pt-5 pb-3 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-2.5 group">
+      <span class="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 group-hover:border-purple-500/50 flex items-center justify-center text-[11px] font-mono font-semibold text-purple-300 transition-colors">
+        HB
+      </span>
+      <span class="font-serif italic text-lg text-neutral-200 group-hover:text-white transition-colors">
+        hemant.bansal
+      </span>
+    </a>
 
-  <!-- Sleek Sticky Header -->
-  <header class="sticky top-4 z-50 max-w-5xl mx-auto px-4">
-    <nav class="bg-obsidian-card/80 backdrop-blur-md border border-white/[0.08] rounded-full px-5 py-3 flex items-center justify-between shadow-2xl transition-all">
-      <!-- Logo / Monogram -->
-      <a href="#hero" class="flex items-center gap-3 group">
-        <div class="w-8 h-8 rounded-full bg-zinc-900 border border-brand-500/40 p-0.5 flex items-center justify-center text-xs font-mono font-bold text-brand-300 shadow-inner group-hover:border-brand-400 group-hover:scale-105 transition-all">
-          HB
-        </div>
-        <span class="font-bold text-sm tracking-tight text-white font-mono group-hover:text-brand-300 transition-colors">
-          hemant.bansal
-        </span>
-      </a>
-
-      <!-- Navigation Links -->
-      <div class="hidden md:flex items-center gap-7 text-xs font-mono tracking-wide text-zinc-400">
-        <a href="#indexing" class="hover:text-brand-300 transition-colors flex items-center gap-1.5 text-zinc-300 font-semibold">
-          <span class="text-brand-400">✦</span> Indexing
-        </a>
-        <a href="#experience" class="hover:text-brand-300 transition-colors">Experience</a>
-        <a href="#skills" class="hover:text-brand-300 transition-colors">Skills</a>
-        <a href="#projects" class="hover:text-brand-300 transition-colors">Projects</a>
-        <a href="#terminal" class="hover:text-brand-300 transition-colors flex items-center gap-1">
-          <span>Terminal</span>
-          <span class="text-[10px] bg-brand-500/15 text-brand-300 px-1.5 py-0.2 rounded border border-brand-500/20 font-mono">sh</span>
-        </a>
-      </div>
-
-      <!-- Right side action -->
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/[0.08] hover:border-brand-500/40 transition-colors flex items-center gap-1.5">
-          <span>Connect with me</span>
-          <span class="text-brand-400">→</span>
-        </a>
-      </div>
-    </nav>
+    <a href="#connect" class="text-xs font-mono px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 hover:border-purple-500/40 transition-all inline-flex items-center gap-1.5 group">
+      <span>Connect with me</span>
+      <span class="text-purple-400 group-hover:translate-x-0.5 transition-transform">→</span>
+    </a>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-16 sm:space-y-24">
+  <!-- Main Single-Column Editorial Container (max-w-3xl like mohanx.in) -->
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 pb-28 space-y-16">
 
-    <!-- HERO SECTION (Purified Palette: Purple, Black, White, Grey) -->
-    <section id="hero" class="pt-6 sm:pt-10 text-center sm:text-left">
-      <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-8 sm:gap-12">
-        <!-- Text intro -->
-        <div class="flex-1 space-y-4">
-          <!-- Status pill -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-300 text-xs font-mono">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
-            <span>Software Engineer @ Commvault</span>
-          </div>
+    <!-- 1. HERO / PROFILE HEADER -->
+    <section id="hero" class="pt-2">
+      <!-- Rounded Banner -->
+      <div class="relative h-40 sm:h-52 rounded-2xl overflow-hidden border border-neutral-800 bg-[#111111] shadow-xl">
+        <!-- Subtle ambient purple mesh inside banner (no grid) -->
+        <div class="absolute -top-16 left-1/4 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 right-1/4 w-64 h-64 bg-purple-900/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-transparent"></div>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
-            Hemant Bansal
-            <br>
-            <span class="text-xl sm:text-3xl text-zinc-400 font-medium">
-              IIT Jodhpur CSE Alum · Systems &amp; Cloud
-            </span>
-          </h1>
-
-          <!-- DIRECT TECHNICAL FOCUS (NO FLUFF) -->
-          <p class="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
-            Specializing in <span class="text-white font-semibold underline decoration-brand-500 decoration-2 underline-offset-4">distributed indexing mechanisms</span> and cloud endpoint playback engines. Replaced Solr with C-Tree DBengine to accelerate restore and browse efficiency by <span class="text-brand-300 font-semibold font-mono">50% across 70K+ enterprise laptops</span>.
-          </p>
-
-          <!-- PROMINENT INDEXING MECHANISMS SPOTLIGHT CARD -->
-          <div id="indexing" class="p-4 rounded-2xl bg-zinc-900/70 border border-brand-500/30 text-xs sm:text-sm text-zinc-200 space-y-2 shadow-lg backdrop-blur-md relative overflow-hidden">
-            <div class="absolute -right-8 -top-8 w-28 h-28 bg-brand-600/15 rounded-full blur-2xl pointer-events-none"></div>
-            
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
-              <span class="font-bold text-brand-300 font-mono text-xs uppercase tracking-wide flex items-center gap-2">
-                <span class="text-brand-400">⚡</span> Core Architectural Focus: Indexing &amp; Playback
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full bg-brand-500/15 text-brand-300 border border-brand-500/30 font-mono text-[11px] font-bold">
-                Solr ➔ C-Tree DBengine (+50% Speed)
-              </span>
-            </div>
-            <p class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
-              Architected the transition from Solr to C-Tree DBengine for enterprise endpoint backup plans. Engineered cross-indexing validation with 20 browser automation test cases &amp; 40 SDK test suites.
-            </p>
-          </div>
-
-          <!-- Highlights Pills (Monochrome & Purple) -->
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-xs font-mono text-zinc-400">
-            <span class="flex items-center gap-1.5 bg-zinc-900/80 px-3 py-1 rounded-full border border-white/[0.08]">
-              <span class="text-brand-400">✦</span> IIT Jodhpur B.Tech CSE '24
-            </span>
-            <span class="flex items-center gap-1.5 bg-zinc-900/80 px-3 py-1 rounded-full border border-white/[0.08]">
-              <span class="text-brand-400">✦</span> AIR 1879 JEE Mains (Top 0.16%)
-            </span>
-            <span class="flex items-center gap-1.5 bg-zinc-900/80 px-3 py-1 rounded-full border border-white/[0.08]">
-              <span class="text-brand-400">✦</span> AIR 2436 JEE Advanced
-            </span>
-            <span class="flex items-center gap-1.5 bg-zinc-900/80 px-3 py-1 rounded-full border border-white/[0.08]">
-              <span class="text-brand-400">✦</span> CodeChef Global 472
-            </span>
-          </div>
-
-          <!-- Hero Actions -->
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2">
-            <a href="#experience" class="px-5 py-2.5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2">
-              <span>View Experience</span>
-              <span class="text-xs">→</span>
-            </a>
-            <a href="#projects" class="px-5 py-2.5 rounded-full bg-zinc-900/80 text-zinc-200 font-semibold text-xs sm:text-sm border border-white/[0.08] hover:border-brand-500/40 hover:text-white transition-all flex items-center gap-2">
-              <span>Projects</span>
-            </a>
-            <!-- Copy Email Button -->
-            <button onclick="copyEmail()" class="px-3.5 py-2 rounded-full bg-zinc-900/80 text-zinc-300 hover:text-white border border-white/[0.08] hover:border-brand-500/40 text-xs font-mono transition-colors flex items-center gap-1.5" title="Copy email">
-              <span id="copy-email-icon" class="text-brand-400 font-bold">⎘</span>
-              <span id="copy-email-text">bhemant400@gmail.com</span>
-            </button>
-          </div>
+        <!-- Subtle architectural banner watermark -->
+        <div class="absolute right-5 top-4 text-right font-mono text-[11px] text-neutral-500 space-y-0.5 select-none">
+          <div class="text-purple-300/80">C-Tree DBengine · Solr Migration</div>
+          <div>70K+ Endpoints · 50% Restore Speedup</div>
         </div>
+      </div>
 
-        <!-- Aesthetic Mascot Card (Monochrome + Purple Neon Accents) -->
-        <div class="relative w-48 h-48 sm:w-56 sm:h-56 flex-shrink-0 animate-float">
-          <!-- Subtle glow ring -->
-          <div class="absolute inset-0 rounded-3xl bg-brand-600/20 filter blur-xl opacity-80"></div>
-          
-          <div class="relative w-full h-full rounded-3xl bg-obsidian-card border border-white/[0.12] p-4 shadow-2xl flex flex-col items-center justify-center overflow-hidden">
-            <!-- Sleek Minimalist SVG Mascot -->
-            <svg class="w-32 h-32" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Ears -->
-              <polygon points="50,60 30,15 80,45" fill="#1E1F29" stroke="#71717A" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Overlapping Circular Avatar + Quick Status Row -->
+      <div class="flex items-end justify-between px-2 sm:px-4 -mt-12 sm:-mt-14 relative z-10">
+        <div class="flex items-end gap-3">
+          <!-- Cute Cat Coder Circular Avatar (clickable to pet) -->
+          <button onclick="petMascot()" title="Click to pet" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-neutral-900 border-4 border-[#0a0a0a] ring-1 ring-neutral-800 hover:ring-purple-500/60 flex items-center justify-center overflow-hidden shadow-xl transition-all group">
+            <svg class="w-20 h-20 group-hover:scale-105 transition-transform" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,60 30,15 80,45" fill="#1F1F24" stroke="#737373" stroke-width="4" stroke-linejoin="round"/>
               <polygon points="45,55 35,28 70,45" fill="#A855F7" opacity="0.7"/>
-              <polygon points="150,60 170,15 120,45" fill="#1E1F29" stroke="#71717A" stroke-width="3.5" stroke-linejoin="round"/>
+              <polygon points="150,60 170,15 120,45" fill="#1F1F24" stroke="#737373" stroke-width="4" stroke-linejoin="round"/>
               <polygon points="155,55 165,28 130,45" fill="#A855F7" opacity="0.7"/>
-
-              <!-- Head -->
-              <ellipse cx="100" cy="95" rx="65" ry="55" fill="#181924" stroke="#71717A" stroke-width="3.5"/>
-              
-              <!-- Cheeks -->
-              <circle cx="65" cy="115" r="7" fill="#A855F7" opacity="0.3"/>
-              <circle cx="135" cy="115" r="7" fill="#A855F7" opacity="0.3"/>
-
-              <!-- Glasses Frame (Purple Neon) -->
-              <rect x="52" y="80" width="36" height="26" rx="8" fill="#12131A" stroke="#C084FC" stroke-width="3"/>
-              <rect x="112" y="80" width="36" height="26" rx="8" fill="#12131A" stroke="#C084FC" stroke-width="3"/>
-              <line x1="88" y1="92" x2="112" y2="92" stroke="#C084FC" stroke-width="3"/>
-
-              <!-- Eyes -->
-              <path d="M 62 93 Q 70 87 78 93" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
-              <path d="M 122 93 Q 130 87 138 93" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
-
-              <!-- Snout & Mouth -->
-              <path d="M 96 104 L 104 104 L 100 109 Z" fill="#C084FC"/>
-              <path d="M 100 109 C 96 115 88 115 86 112" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" fill="none"/>
-              <path d="M 100 109 C 104 115 112 115 114 112" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" fill="none"/>
-
-              <!-- Whiskers -->
-              <line x1="35" y1="102" x2="15" y2="98" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
-              <line x1="35" y1="112" x2="12" y2="114" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
-              <line x1="165" y1="102" x2="185" y2="98" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
-              <line x1="165" y1="112" x2="188" y2="114" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
-
-              <!-- Laptop -->
-              <rect x="55" y="145" width="90" height="30" rx="4" fill="#27272A" stroke="#52525B" stroke-width="2.5"/>
-              <polygon points="45,175 155,175 160,185 40,185" fill="#18181B" stroke="#52525B" stroke-width="2.5"/>
-              <rect x="62" y="150" width="76" height="20" rx="2" fill="#090A0F"/>
-              <line x1="68" y1="156" x2="90" y2="156" stroke="#C084FC" stroke-width="2" stroke-linecap="round"/>
-              <line x1="68" y1="162" x2="115" y2="162" stroke="#E4E4E7" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="100" cy="100" rx="64" ry="54" fill="#171717" stroke="#737373" stroke-width="4"/>
+              <circle cx="66" cy="118" r="7" fill="#A855F7" opacity="0.3"/>
+              <circle cx="134" cy="118" r="7" fill="#A855F7" opacity="0.3"/>
+              <rect x="52" y="84" width="36" height="25" rx="8" fill="#0a0a0a" stroke="#C084FC" stroke-width="3.5"/>
+              <rect x="112" y="84" width="36" height="25" rx="8" fill="#0a0a0a" stroke="#C084FC" stroke-width="3.5"/>
+              <line x1="88" y1="96" x2="112" y2="96" stroke="#C084FC" stroke-width="3.5"/>
+              <path d="M 62 97 Q 70 91 78 97" stroke="#FAFAFA" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 122 97 Q 130 91 138 97" stroke="#FAFAFA" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 96 108 L 104 108 L 100 113 Z" fill="#C084FC"/>
+              <path d="M 100 113 C 96 119 88 119 86 116" stroke="#A3A3A3" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M 100 113 C 104 119 112 119 114 116" stroke="#A3A3A3" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
+          </button>
+        </div>
 
-            <!-- Pet interactive pill -->
-            <button onclick="petMascot()" class="mt-1 text-[11px] font-mono text-zinc-400 hover:text-brand-300 transition-colors cursor-pointer select-none flex items-center gap-1 group">
-              <span>✦ Pet Hemant's cat</span>
-              <span id="pet-heart" class="opacity-0 transition-opacity text-brand-400">💜</span>
+        <!-- Subtle badge on right -->
+        <div class="pb-1">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-[11px] font-mono text-neutral-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+            <span>IIT Jodhpur CSE '24</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Name, Figma-Style Selection Role & Direct Technical Summary -->
+      <div class="mt-5 px-2 sm:px-4 space-y-4">
+        <div class="space-y-2">
+          <!-- Name in Instrument Serif Italic + Verified Badge -->
+          <div class="flex items-center gap-2.5">
+            <h1 class="font-serif italic text-4xl sm:text-5xl text-white tracking-tight">
+              Hemant Bansal
+            </h1>
+            <svg class="w-5 h-5 text-purple-400 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
+              <path d="M12 2L14.85 4.35L18.45 4.2L19.4 7.65L22.3 9.75L21.05 13.15L22.3 16.55L19.4 18.65L18.45 22.1L14.85 21.95L12 24.3L9.15 21.95L5.55 22.1L4.6 18.65L1.7 16.55L2.95 13.15L1.7 9.75L4.6 7.65L5.55 4.2L9.15 4.35L12 2ZM10.4 15.6L16.7 9.3L15.3 7.9L10.4 12.8L8.2 10.6L6.8 12L10.4 15.6Z"/>
+            </svg>
+          </div>
+
+          <!-- Figma-style selection box around primary role + rotating role -->
+          <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-neutral-300">
+            <span>Software Engineer @ Commvault ·</span>
+            <!-- Selection frame with 4 corner anchors -->
+            <span class="relative inline-block px-2 py-0.5 border border-purple-500/80 bg-purple-500/10 text-white font-medium text-xs sm:text-sm">
+              <span class="absolute -top-1 -left-1 w-1.5 h-1.5 bg-purple-400"></span>
+              <span class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-purple-400"></span>
+              <span class="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-purple-400"></span>
+              <span class="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-purple-400"></span>
+              Distributed Indexing Engineer
+            </span>
+            <span class="text-neutral-500">&amp;</span>
+            <span id="rotating-role" class="role-fade text-neutral-300 font-mono text-xs sm:text-sm">
+              Cloud Playback Architect
+            </span>
+          </div>
+        </div>
+
+        <!-- Direct Technical Intro (Indexing Mechanisms Highlighted, No Passionate Paragraph) -->
+        <p class="text-sm sm:text-[15px] text-neutral-300 leading-relaxed max-w-2xl">
+          Focused on <span class="text-white font-medium underline decoration-purple-500/80 underline-offset-4">cloud endpoint indexing mechanisms</span> and high-throughput playback engines. Replaced Apache Solr with <strong class="text-purple-300 font-medium">C-Tree DBengine</strong>, accelerating restore performance and browse efficiency by <strong class="text-white font-medium">50% across 70K+ enterprise laptops</strong>.
+        </p>
+
+        <!-- Minimal Icon Social / Contact Action Row -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button onclick="copyEmail()" title="Copy Email" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-xs font-mono text-neutral-300 hover:text-white transition-all">
+            <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span id="copy-email-text">bhemant400@gmail.com</span>
+          </button>
+
+          <button onclick="copyPhone()" title="Copy Phone" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-xs font-mono text-neutral-300 hover:text-white transition-all">
+            <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span>+91-9358948933</span>
+          </button>
+
+          <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" class="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-neutral-400 hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-neutral-400 hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TECH STACK (CONTINUOUS MOVING MARQUEE) -->
+    <section id="skills" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif italic text-3xl text-white flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          <span>Tech Stack</span>
+        </h2>
+        <span class="text-[11px] font-mono text-neutral-500">hover to pause</span>
+      </div>
+
+      <!-- Infinite Marquee with Smooth Edge Fades -->
+      <div class="marquee-wrap relative overflow-hidden py-2 space-y-2.5">
+        <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0a0a0a] to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0a0a0a] to-transparent z-10 pointer-events-none"></div>
+
+        <!-- Row 1 -->
+        <div class="marquee-track flex items-center gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ C-Tree DBengine</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ Distributed Indexing</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">C / C++</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Python</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Java</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Go</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Apache Solr</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Microsoft Azure</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">AWS</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Docker</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Linux / Unix</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">REST APIs</span>
+
+          <!-- Duplicate -->
+          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ C-Tree DBengine</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ Distributed Indexing</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">C / C++</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Python</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Java</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Go</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Apache Solr</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Microsoft Azure</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">AWS</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Docker</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Linux / Unix</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">REST APIs</span>
+        </div>
+
+        <!-- Row 2 (Reverse) -->
+        <div class="marquee-track-reverse flex items-center gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">JavaScript</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">React.js</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Node.js</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Express.js</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">FastAPI</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Django</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">SQL / MySQL</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">MongoDB</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-mono whitespace-nowrap">✦ OpenCV &amp; Dlib</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Selenium</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">PowerShell</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Splunk</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Git</span>
+
+          <!-- Duplicate -->
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">JavaScript</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">React.js</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Node.js</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Express.js</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">FastAPI</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Django</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">SQL / MySQL</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">MongoDB</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-mono whitespace-nowrap">✦ OpenCV &amp; Dlib</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Selenium</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">PowerShell</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Splunk</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 text-xs font-mono whitespace-nowrap">Git</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS SECTION (2-Column Editorial Grid + List/Grid View Toggle like mohanx.in) -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-serif italic text-3xl text-white flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          <span>Projects</span>
+        </h2>
+
+        <div class="flex items-center gap-2">
+          <!-- Category Filter -->
+          <div class="flex items-center gap-1 text-[11px] font-mono bg-neutral-900 border border-neutral-800 rounded-full p-1">
+            <button onclick="filterProjects('all')" id="filter-all" class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 transition-colors">All</button>
+            <button onclick="filterProjects('systems')" id="filter-systems" class="px-2.5 py-0.5 rounded-full text-neutral-400 hover:text-white transition-colors">Systems</button>
+            <button onclick="filterProjects('fullstack')" id="filter-fullstack" class="px-2.5 py-0.5 rounded-full text-neutral-400 hover:text-white transition-colors">Full-Stack</button>
+            <button onclick="filterProjects('ai')" id="filter-ai" class="px-2.5 py-0.5 rounded-full text-neutral-400 hover:text-white transition-colors">AI / ML</button>
+          </div>
+
+          <!-- Grid / List View Toggle like mohanx.in -->
+          <div class="hidden sm:flex items-center gap-1 bg-neutral-900 border border-neutral-800 rounded-lg p-1">
+            <button onclick="setProjectView('grid')" id="view-grid-btn" title="Grid view" class="p-1.5 rounded bg-neutral-800 text-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </button>
+            <button onclick="setProjectView('list')" id="view-list-btn" title="List view" class="p-1.5 rounded text-neutral-500 hover:text-white transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
           </div>
+        </div>
+      </div>
 
-          <!-- Little floating metric pill -->
-          <div class="absolute -bottom-2 -left-2 bg-obsidian-card border border-white/[0.12] px-3 py-1 rounded-full shadow-lg text-[11px] font-mono flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
-            <span class="text-zinc-300">70K+ Laptops Indexed</span>
+      <!-- Projects Grid -->
+      <div id="projects-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+        <!-- Project 1 -->
+        <article class="project-card editorial-card rounded-2xl p-4 flex flex-col justify-between group" data-category="systems">
+          <div class="space-y-3.5">
+            <!-- Minimalist Preview Visual -->
+            <div class="project-thumb aspect-[16/10] rounded-xl bg-[#0e0e11] border border-neutral-800/80 overflow-hidden p-4 flex flex-col justify-between relative">
+              <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500">
+                <span>GANTT TIMELINE · 7 ALGOS</span>
+                <span class="text-purple-400">OS KERNEL SIM</span>
+              </div>
+              <div class="space-y-1.5 my-auto group-hover:scale-[1.02] transition-transform duration-300">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono text-neutral-500 w-7">P1</span>
+                  <div class="h-3 w-24 rounded bg-purple-500/40 border border-purple-400/50"></div>
+                  <div class="h-3 w-12 rounded bg-neutral-800"></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono text-neutral-500 w-7">P2</span>
+                  <div class="h-3 w-10 rounded bg-transparent"></div>
+                  <div class="h-3 w-28 rounded bg-neutral-700/70 border border-neutral-600"></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono text-neutral-500 w-7">P3</span>
+                  <div class="h-3 w-20 rounded bg-transparent"></div>
+                  <div class="h-3 w-16 rounded bg-purple-400/25 border border-purple-500/40"></div>
+                </div>
+              </div>
+              <div class="text-[10px] font-mono text-neutral-500">FCFS · SJF · Preemptive Round Robin</div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif italic text-2xl text-white group-hover:text-purple-300 transition-colors">
+                  CPU Scheduling Visualizer
+                </h3>
+                <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="View Project" class="text-neutral-500 hover:text-purple-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 pt-1">
+                  ↗
+                </a>
+              </div>
+              <p class="text-[11px] font-mono text-neutral-500">IIT Jodhpur · Prof. Suchetna Chakraborty</p>
+              <p class="text-xs text-neutral-400 leading-relaxed line-clamp-2">
+                Benchmarked and visualized 7 core operating system CPU scheduling algorithms including FCFS, SJF, and preemptive Round Robin.
+              </p>
+            </div>
           </div>
-        </div>
+
+          <div class="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-[10px] font-mono text-neutral-400">
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">C++</span>
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">OS</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[11px] font-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+              <span>Shipped</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card editorial-card rounded-2xl p-4 flex flex-col justify-between group" data-category="fullstack">
+          <div class="space-y-3.5">
+            <div class="project-thumb aspect-[16/10] rounded-xl bg-[#0e0e11] border border-neutral-800/80 overflow-hidden p-4 flex flex-col justify-between relative">
+              <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500">
+                <span>FINANCIAL LEDGER</span>
+                <span class="text-purple-400">CHARTJS + FASTAPI</span>
+              </div>
+              <svg class="w-full h-16 group-hover:scale-[1.03] transition-transform duration-300" viewBox="0 0 260 64" fill="none">
+                <path d="M 4 50 C 40 48, 65 20, 105 32 C 145 44, 175 10, 215 18 C 235 22, 248 12, 256 8" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M 4 56 C 45 52, 85 45, 130 48 C 175 51, 210 34, 256 38" stroke="#52525B" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+              <div class="text-[10px] font-mono text-neutral-500">ReactJS · NodeJS · Express · MongoDB</div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif italic text-2xl text-white group-hover:text-purple-300 transition-colors">
+                  Income Expense Tracker
+                </h3>
+                <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="View Project" class="text-neutral-500 hover:text-purple-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 pt-1">
+                  ↗
+                </a>
+              </div>
+              <p class="text-[11px] font-mono text-neutral-500">May 2023 — July 2023</p>
+              <p class="text-xs text-neutral-400 leading-relaxed line-clamp-2">
+                Full-stack web app helping users track income, expenses, and transactions with automated financial insights and ChartJS reports.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-[10px] font-mono text-neutral-400">
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">React</span>
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">FastAPI</span>
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">MongoDB</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[11px] font-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+              <span>Full-Stack</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card editorial-card rounded-2xl p-4 flex flex-col justify-between group" data-category="ai">
+          <div class="space-y-3.5">
+            <div class="project-thumb aspect-[16/10] rounded-xl bg-[#0e0e11] border border-neutral-800/80 overflow-hidden p-4 flex flex-col justify-between relative">
+              <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500">
+                <span>B.TECH THESIS · MIST / AIST</span>
+                <span class="text-purple-400">70% FAIRNESS</span>
+              </div>
+              <div class="flex items-center justify-around my-auto group-hover:scale-[1.03] transition-transform duration-300">
+                <div class="w-9 h-9 rounded-full border border-purple-500/50 bg-purple-500/10 flex items-center justify-center text-[10px] font-mono text-purple-300">S-T</div>
+                <div class="h-px w-10 bg-neutral-700"></div>
+                <div class="w-11 h-11 rounded-full border border-white/30 bg-neutral-900 flex items-center justify-center text-[10px] font-mono text-white">MIST</div>
+                <div class="h-px w-10 bg-neutral-700"></div>
+                <div class="w-9 h-9 rounded-full border border-purple-500/50 bg-purple-500/10 flex items-center justify-center text-[10px] font-mono text-purple-300">70%</div>
+              </div>
+              <div class="text-[10px] font-mono text-neutral-500">Spatio-Temporal Deep Learning</div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif italic text-2xl text-white group-hover:text-purple-300 transition-colors">
+                  Fairness in Crime Prediction
+                </h3>
+                <a href="#connect" aria-label="View Project" class="text-neutral-500 hover:text-purple-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 pt-1">
+                  ↗
+                </a>
+              </div>
+              <p class="text-[11px] font-mono text-neutral-500">IIT Jodhpur · Prof. Debasis Das</p>
+              <p class="text-xs text-neutral-400 leading-relaxed line-clamp-2">
+                Formulated spatio-temporal Deep Learning architectures (MIST, AIST) to evaluate and enhance algorithmic fairness to 70%.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-[10px] font-mono text-neutral-400">
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">PyTorch</span>
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Deep Learning</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-neutral-900 border border-neutral-700 text-neutral-300 text-[11px] font-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+              <span>Research</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card editorial-card rounded-2xl p-4 flex flex-col justify-between group" data-category="systems">
+          <div class="space-y-3.5">
+            <div class="project-thumb aspect-[16/10] rounded-xl bg-[#0e0e11] border border-neutral-800/80 overflow-hidden p-4 flex flex-col justify-between relative">
+              <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500">
+                <span>MICROSOFT ENGAGE</span>
+                <span class="text-purple-400">300+ IMG / USER</span>
+              </div>
+              <div class="flex items-center justify-center my-auto group-hover:scale-[1.03] transition-transform duration-300">
+                <div class="relative w-16 h-16 border border-purple-500/60 rounded-xl flex items-center justify-center bg-purple-500/5">
+                  <span class="absolute -top-1 -left-1 w-1.5 h-1.5 bg-purple-400"></span>
+                  <span class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-purple-400"></span>
+                  <span class="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-purple-400"></span>
+                  <span class="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-purple-400"></span>
+                  <span class="text-[10px] font-mono text-purple-200">DLIB 68</span>
+                </div>
+              </div>
+              <div class="text-[10px] font-mono text-neutral-500">OpenCV · Dlib · Django · SQLite3</div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif italic text-2xl text-white group-hover:text-purple-300 transition-colors">
+                  Facial Attendance System
+                </h3>
+                <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="View Project" class="text-neutral-500 hover:text-purple-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 pt-1">
+                  ↗
+                </a>
+              </div>
+              <p class="text-[11px] font-mono text-neutral-500">Microsoft Engage · Summer 2022</p>
+              <p class="text-xs text-neutral-400 leading-relaxed line-clamp-2">
+                Facial-recognition attendance and analytics web application using OpenCV &amp; Dlib trained on 300+ images per user.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-neutral-800/80 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 text-[10px] font-mono text-neutral-400">
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Python</span>
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">OpenCV</span>
+              <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Django</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[11px] font-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+              <span>Vision</span>
+            </span>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- CONTINUOUS MOVING SKILLS TICKER (AESTHETIC MONOCHROME + PURPLE) -->
-    <section class="space-y-3">
-      <div class="flex items-center justify-between px-2">
-        <span class="text-xs font-mono text-zinc-400 flex items-center gap-2">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-400 animate-ping"></span>
-          <span>Continuous Technical Radar (hover to pause)</span>
-        </span>
-        <span class="text-[11px] font-mono text-zinc-500">20+ core technologies</span>
-      </div>
-
-      <!-- Moving Marquee Container -->
-      <div class="relative overflow-hidden py-3 rounded-2xl bg-zinc-950/60 border border-white/[0.08] shadow-inner">
-        <!-- Edge Gradient Fade Masks -->
-        <div class="absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-obsidian-bg to-transparent z-10 pointer-events-none"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-obsidian-bg to-transparent z-10 pointer-events-none"></div>
-
-        <!-- ROW 1: Moving left -->
-        <div class="marquee-track flex items-center gap-2.5 py-1">
-          <!-- Item set 1 -->
-          <span class="aesthetic-chip border-brand-500/40 text-brand-300">
-            <span class="text-brand-400">✦</span> C-Tree DBengine
-          </span>
-          <span class="aesthetic-chip border-brand-500/40 text-brand-300">
-            <span class="text-brand-400">✦</span> Distributed Indexing
-          </span>
-          <span class="aesthetic-chip"><span>•</span> C++</span>
-          <span class="aesthetic-chip"><span>•</span> Python</span>
-          <span class="aesthetic-chip"><span>•</span> Java</span>
-          <span class="aesthetic-chip"><span>•</span> Go</span>
-          <span class="aesthetic-chip"><span>•</span> Solr Migration</span>
-          <span class="aesthetic-chip"><span>•</span> Microsoft Azure</span>
-          <span class="aesthetic-chip"><span>•</span> Docker</span>
-          <span class="aesthetic-chip"><span>•</span> Linux / Unix</span>
-          <span class="aesthetic-chip"><span>•</span> REST APIs Throttling</span>
-          <span class="aesthetic-chip"><span>•</span> SQL</span>
-
-          <!-- Duplicate 1 -->
-          <span class="aesthetic-chip border-brand-500/40 text-brand-300">
-            <span class="text-brand-400">✦</span> C-Tree DBengine
-          </span>
-          <span class="aesthetic-chip border-brand-500/40 text-brand-300">
-            <span class="text-brand-400">✦</span> Distributed Indexing
-          </span>
-          <span class="aesthetic-chip"><span>•</span> C++</span>
-          <span class="aesthetic-chip"><span>•</span> Python</span>
-          <span class="aesthetic-chip"><span>•</span> Java</span>
-          <span class="aesthetic-chip"><span>•</span> Go</span>
-          <span class="aesthetic-chip"><span>•</span> Solr Migration</span>
-          <span class="aesthetic-chip"><span>•</span> Microsoft Azure</span>
-          <span class="aesthetic-chip"><span>•</span> Docker</span>
-          <span class="aesthetic-chip"><span>•</span> Linux / Unix</span>
-          <span class="aesthetic-chip"><span>•</span> REST APIs Throttling</span>
-          <span class="aesthetic-chip"><span>•</span> SQL</span>
-        </div>
-
-        <!-- ROW 2: Moving right -->
-        <div class="marquee-track-reverse flex items-center gap-2.5 py-1">
-          <!-- Item set 2 -->
-          <span class="aesthetic-chip"><span>•</span> React.js</span>
-          <span class="aesthetic-chip"><span>•</span> Node.js / Express</span>
-          <span class="aesthetic-chip"><span>•</span> FastAPI</span>
-          <span class="aesthetic-chip"><span>•</span> MongoDB</span>
-          <span class="aesthetic-chip"><span>•</span> MySQL</span>
-          <span class="aesthetic-chip border-brand-500/30 text-brand-300">
-            <span class="text-brand-400">✦</span> OpenCV &amp; Dlib
-          </span>
-          <span class="aesthetic-chip"><span>•</span> Selenium Automation</span>
-          <span class="aesthetic-chip"><span>•</span> Splunk</span>
-          <span class="aesthetic-chip"><span>•</span> Postman</span>
-          <span class="aesthetic-chip"><span>•</span> PowerShell</span>
-          <span class="aesthetic-chip"><span>•</span> Git &amp; CI/CD</span>
-          <span class="aesthetic-chip"><span>•</span> Django</span>
-
-          <!-- Duplicate 2 -->
-          <span class="aesthetic-chip"><span>•</span> React.js</span>
-          <span class="aesthetic-chip"><span>•</span> Node.js / Express</span>
-          <span class="aesthetic-chip"><span>•</span> FastAPI</span>
-          <span class="aesthetic-chip"><span>•</span> MongoDB</span>
-          <span class="aesthetic-chip"><span>•</span> MySQL</span>
-          <span class="aesthetic-chip border-brand-500/30 text-brand-300">
-            <span class="text-brand-400">✦</span> OpenCV &amp; Dlib
-          </span>
-          <span class="aesthetic-chip"><span>•</span> Selenium Automation</span>
-          <span class="aesthetic-chip"><span>•</span> Splunk</span>
-          <span class="aesthetic-chip"><span>•</span> Postman</span>
-          <span class="aesthetic-chip"><span>•</span> PowerShell</span>
-          <span class="aesthetic-chip"><span>•</span> Git &amp; CI/CD</span>
-          <span class="aesthetic-chip"><span>•</span> Django</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK EXPERIENCE SECTION -->
+    <!-- 4. EXPERIENCE TIMELINE (Vertical Timeline + Interactive Details Toggle like mohanx.in) -->
     <section id="experience" class="space-y-6">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-          <span class="text-brand-400">✦</span> Work Experience
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif italic text-3xl text-white flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Experience</span>
         </h2>
-        <span class="text-xs font-mono text-zinc-500">Commvault &amp; Microsoft</span>
+        <span class="text-xs font-mono text-neutral-500">Commvault &amp; Microsoft</span>
       </div>
 
-      <div class="space-y-5">
-        
-        <!-- Experience 1: Commvault -->
-        <div class="card-glass rounded-2xl p-6 sm:p-7 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
+      <!-- Vertical Timeline -->
+      <div class="relative pl-6 sm:pl-7 border-l border-neutral-800 space-y-8">
+
+        <!-- Commvault -->
+        <div class="relative space-y-3">
+          <!-- Timeline node -->
+          <span class="absolute -left-[29px] sm:-left-[33px] top-1.5 w-3 h-3 rounded-full bg-purple-400 ring-4 ring-[#0a0a0a]"></span>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div>
               <div class="flex items-center gap-2.5">
-                <h3 class="text-lg font-bold text-white">Commvault</h3>
-                <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-brand-500/15 text-brand-300 border border-brand-500/30">
-                  Full-Time
-                </span>
+                <h3 class="text-base sm:text-lg font-semibold text-white">Software Engineer · Commvault</h3>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">Current</span>
               </div>
-              <p class="text-xs sm:text-sm font-mono text-brand-300 mt-0.5">Software Engineer · Bangalore, India</p>
+              <p class="text-xs font-mono text-neutral-400">Bangalore, India</p>
             </div>
-            <span class="text-xs font-mono bg-zinc-900 border border-white/[0.08] px-3 py-1 rounded-full text-zinc-400 w-fit">
-              Feb 2024 — Present
-            </span>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono text-neutral-500">Feb 2024 — Present</span>
+              <button onclick="toggleExp('exp-commvault')" id="btn-exp-commvault" aria-expanded="true" class="p-1 rounded hover:bg-neutral-900 text-neutral-400 hover:text-white transition-colors" title="Toggle details">
+                <svg class="w-4 h-4 transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
           </div>
 
-          <!-- Highlight banner -->
-          <div class="p-3 rounded-xl bg-zinc-900/90 border border-brand-500/30 text-xs text-zinc-300 flex items-center justify-between gap-3 font-mono">
-            <span>⚡ <strong>Key Milestone:</strong> Architected C-Tree DBengine indexing mechanism, replacing Solr.</span>
-            <span class="font-bold text-brand-300 whitespace-nowrap">+50% Browse/Restore Speed</span>
+          <!-- Highlighted Indexing Mechanism Strip -->
+          <div class="p-3 rounded-xl bg-neutral-900/90 border border-purple-500/30 text-xs font-mono text-neutral-300 flex flex-wrap items-center justify-between gap-2">
+            <span><span class="text-purple-400">✦</span> Indexing Mechanisms: Solr ➔ C-Tree DBengine</span>
+            <span class="text-purple-300 font-semibold">+50% Restore &amp; Browse across 70K+ Laptops</span>
           </div>
 
-          <!-- Impact bullet points -->
-          <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                <strong class="text-zinc-200">Architected C-Tree Indexing Engine:</strong> Replaced Solr with C-Tree DBengine for cloud endpoints indexing and playback, accelerating restore performance and browse efficiency by <strong class="text-white">50% across 70K+ scaled enterprise laptops</strong>.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                <strong class="text-zinc-200">Self-Service RBAC Permissions:</strong> Engineered a granular RBAC module for endpoint backup plans, eliminating <strong class="text-white">25% of administrator support tickets</strong> across multi-tenant enterprise environments.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                <strong class="text-zinc-200">Cloud Bandwidth Throttling APIs:</strong> Implemented REST APIs for dynamic cloud network bandwidth throttling, preventing critical link congestion during high-volume backup jobs.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                <strong class="text-zinc-200">Test Automation Frameworks:</strong> Built 20 cross-indexing validation testcases via browser automation on SaaS and 40 SDK-based automation testcases with a 90% platform runtime success rate.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                <strong class="text-zinc-200">Enterprise Escalation Resolution:</strong> Spearheaded deep-dive Root Cause Analysis (RCA) and resolved <strong class="text-white">56 enterprise-tier escalations</strong> across 10 distinct data agents.
-              </div>
-            </li>
-          </ul>
+          <div id="exp-commvault" class="space-y-3">
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-purple-400 mt-1">•</span>
+                <span>Architected cloud endpoints indexing and playback mechanism by replacing Solr with <strong class="text-neutral-200">C-Tree DBengine</strong>, accelerating restore performance and browse efficiency by <strong class="text-white">50% across 70K+ scaled enterprise laptops</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-purple-400 mt-1">•</span>
+                <span>Engineered a self-service RBAC permissions management module for endpoint backup plans, eliminating <strong class="text-white">25% of administrator support tickets</strong> across multi-tenant environments with automated E2E tests.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-purple-400 mt-1">•</span>
+                <span>Implemented REST APIs for cloud network bandwidth throttling, preventing link congestion during backup jobs.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-purple-400 mt-1">•</span>
+                <span>Developed 20 testcases with browser automation for cross-indexing validation on SaaS alongside 40 SDK-based automation test cases maintaining a <strong class="text-white">90% success rate</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-purple-400 mt-1">•</span>
+                <span>Spearheaded deep-dive RCA and resolution for <strong class="text-white">56 enterprise-tier escalations</strong> spanning over 10 data agents.</span>
+              </li>
+            </ul>
 
-          <div class="pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-1.5 font-mono text-xs">
-            <span class="text-zinc-500 text-xs mr-1">Stack:</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">C-Tree DBengine</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Solr</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">C++</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Python</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Java</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Go</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Azure</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">REST APIs</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">PowerShell</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Distributed Systems</span>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-mono text-neutral-400">
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">C-Tree DBengine</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">C++</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">Python</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">Java</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">Go</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">Azure</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">PowerShell</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">REST APIs</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-neutral-900 border border-neutral-800">Distributed Systems</span>
+            </div>
           </div>
         </div>
 
-        <!-- Experience 2: Microsoft Engage -->
-        <div class="card-glass rounded-2xl p-6 sm:p-7 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
+        <!-- Microsoft Engage -->
+        <div class="relative space-y-3">
+          <span class="absolute -left-[29px] sm:-left-[33px] top-1.5 w-3 h-3 rounded-full bg-neutral-700 ring-4 ring-[#0a0a0a]"></span>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div>
-              <div class="flex items-center gap-2.5">
-                <h3 class="text-lg font-bold text-white">Microsoft</h3>
-                <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-white/[0.08]">
-                  Engage Programme
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm font-mono text-brand-300 mt-0.5">Mentee (Mentor: Naveen Luhach) · Remote</p>
+              <h3 class="text-base sm:text-lg font-semibold text-white">Microsoft Engage Mentee · Microsoft</h3>
+              <p class="text-xs font-mono text-neutral-400">Mentor: Naveen Luhach · Remote</p>
             </div>
-            <span class="text-xs font-mono bg-zinc-900 border border-white/[0.08] px-3 py-1 rounded-full text-zinc-400 w-fit">
-              May 2022 — July 2022
-            </span>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono text-neutral-500">May 2022 — July 2022</span>
+              <button onclick="toggleExp('exp-microsoft')" id="btn-exp-microsoft" aria-expanded="true" class="p-1 rounded hover:bg-neutral-900 text-neutral-400 hover:text-white transition-colors" title="Toggle details">
+                <svg class="w-4 h-4 transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </div>
           </div>
 
-          <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                Created an end-to-end web application empowered by real-time facial recognition for marking and analyzing user attendance logs.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                Explored computer vision and image processing with <strong class="text-zinc-200">OpenCV and Dlib</strong>; trained custom facial recognition feature vectors with <strong class="text-white">300+ images per user</strong>.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold mt-0.5">▸</span>
-              <div>
-                Engineered full-stack interface using Django, Python, HTML/CSS, and SQLite3 database for automated student attendance tracking.
-              </div>
-            </li>
-          </ul>
-
-          <div class="pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-1.5 font-mono text-xs">
-            <span class="text-zinc-500 text-xs mr-1">Stack:</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Python</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">OpenCV</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Dlib</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Django</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">SQLite3</span>
+          <div id="exp-microsoft" class="space-y-3">
+            <ul class="space-y-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-neutral-500 mt-1">•</span>
+                <span>Created a web-based application powered by facial recognition for marking and analyzing user attendance logs.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neutral-500 mt-1">•</span>
+                <span>Explored <strong class="text-neutral-200">OpenCV and Dlib</strong> for image processing, training recognition models on <strong class="text-white">300+ images per user</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-neutral-500 mt-1">•</span>
+                <span>Built full-stack interface using HTML, CSS, Django, Python, and SQLite3.</span>
+              </li>
+            </ul>
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- TECHNICAL SKILLS SECTION -->
-    <section id="skills" class="space-y-6">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-            <span class="text-brand-400">✦</span> Technical Skills &amp; Foundations
-          </h2>
-          <p class="text-xs font-mono text-zinc-500">Core languages, distributed architectures &amp; frameworks</p>
-        </div>
-      </div>
+    <!-- 5. ACHIEVEMENTS & DIRECTORY CARDS (mohanx.in directory card aesthetic) -->
+    <section id="achievements" class="space-y-4">
+      <h2 class="font-serif italic text-3xl text-white flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        <span>Achievements</span>
+      </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        
-        <!-- Category 1 -->
-        <div class="card-glass p-5 rounded-2xl space-y-3">
-          <div class="flex items-center gap-2 text-white font-mono font-semibold text-xs tracking-wide">
-            <span class="text-brand-400">01 /</span> Core Languages
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">C / C++</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Java</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Python</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Go</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">JavaScript</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">SQL</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">R</span>
-          </div>
-        </div>
-
-        <!-- Category 2 -->
-        <div class="card-glass p-5 rounded-2xl space-y-3">
-          <div class="flex items-center gap-2 text-white font-mono font-semibold text-xs tracking-wide">
-            <span class="text-brand-400">02 /</span> Indexing, Cloud &amp; Infra
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5 border-brand-500/40 text-brand-300">C-Tree DBengine</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5 border-brand-500/40 text-brand-300">Distributed Indexing</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Solr</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Microsoft Azure</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">AWS</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Docker</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Linux</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Splunk</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Git</span>
-          </div>
-        </div>
-
-        <!-- Category 3 -->
-        <div class="card-glass p-5 rounded-2xl space-y-3">
-          <div class="flex items-center gap-2 text-white font-mono font-semibold text-xs tracking-wide">
-            <span class="text-brand-400">03 /</span> Backend &amp; Automation
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Node.js</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Express.js</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">FastAPI</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Django</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">React.js</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">MongoDB</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">MySQL</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">REST APIs</span>
-            <span class="aesthetic-chip text-[11px] py-1 px-2.5">Selenium</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Coursework Card -->
-      <div class="card-glass p-5 rounded-2xl space-y-3">
-        <div class="flex items-center gap-2 text-white font-mono font-semibold text-xs">
-          <span class="text-brand-400">✦</span> Relevant IIT Jodhpur Coursework
-        </div>
-        <div class="flex flex-wrap gap-2 text-xs font-mono text-zinc-400">
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Design &amp; Analysis of Algorithms</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Operating Systems</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Database Management Systems</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Computer Networks</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Computer Architecture</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Artificial Intelligence</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Machine Learning &amp; PR</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Cybersecurity</span>
-          <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/[0.08]">Computer Vision</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-            <span class="text-brand-400">✦</span> Featured Projects
-          </h2>
-          <p class="text-xs font-mono text-zinc-500">Systems, simulation &amp; machine learning</p>
-        </div>
-
-        <!-- Filter buttons -->
-        <div class="flex items-center gap-1.5 text-xs font-mono">
-          <button onclick="filterProjects('all')" id="btn-filter-all" class="filter-btn active-filter">All</button>
-          <button onclick="filterProjects('systems')" id="btn-filter-systems" class="filter-btn">Systems &amp; OS</button>
-          <button onclick="filterProjects('fullstack')" id="btn-filter-fullstack" class="filter-btn">Full-Stack</button>
-          <button onclick="filterProjects('ai')" id="btn-filter-ai" class="filter-btn">AI / ML</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="projects-grid">
-
-        <!-- Project 1: CPU Scheduling Algorithms Visualizer -->
-        <div class="project-card card-glass rounded-2xl p-6 flex flex-col justify-between" data-category="systems">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold text-brand-300 bg-brand-500/10 px-2.5 py-1 rounded-full border border-brand-500/20">
-                IIT Jodhpur
-              </span>
-              <span class="text-[11px] font-mono text-zinc-500">Oct — Dec 2022</span>
-            </div>
-
-            <h3 class="text-lg font-bold text-white hover:text-brand-300 transition-colors">
-              CPU Scheduling Algorithms Visualizer
-            </h3>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Operating Systems project guided by <strong>Prof. Suchetna Chakraborty</strong> (Department of CSE, IIT Jodhpur). Benchmarked and visually simulated 7 core operating system scheduling algorithms.
-            </p>
-
-            <div class="bg-zinc-900/90 p-3 rounded-xl border border-white/[0.08] text-xs text-zinc-300 space-y-1 font-mono">
-              <div>✦ <strong>Algorithms:</strong> FCFS, SJF, SRTF, Priority, and Round Robin.</div>
-              <div>✦ <strong>Metrics:</strong> Dynamic Gantt charts, Average Waiting Time, Turnaround Time comparison.</div>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">C++</span>
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">OS Internals</span>
-            </div>
-            <a href="https://github.com" target="_blank" rel="noreferrer" class="text-brand-300 font-semibold hover:underline flex items-center gap-1">
-              <span>GitHub</span> <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 2: Income Expense Tracker -->
-        <div class="project-card card-glass rounded-2xl p-6 flex flex-col justify-between" data-category="fullstack">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold text-brand-300 bg-brand-500/10 px-2.5 py-1 rounded-full border border-brand-500/20">
-                Full-Stack
-              </span>
-              <span class="text-[11px] font-mono text-zinc-500">May — July 2023</span>
-            </div>
-
-            <h3 class="text-lg font-bold text-white hover:text-brand-300 transition-colors">
-              Income &amp; Expense Financial Tracker
-            </h3>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Comprehensive web application helping users track incomes, classify recurring expenses, log multi-currency transactions, and generate automated visual financial health reports.
-            </p>
-
-            <div class="bg-zinc-900/90 p-3 rounded-xl border border-white/[0.08] text-xs text-zinc-300 space-y-1 font-mono">
-              <div>✦ <strong>Features:</strong> Interactive ChartJS budget breakdown, monthly savings forecast, CSV/PDF export.</div>
-              <div>✦ <strong>Architecture:</strong> Node.js &amp; FastAPI microservices backed by MongoDB and ReactJS UI.</div>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">ReactJS</span>
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">NodeJS</span>
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">FastAPI</span>
-            </div>
-            <a href="https://github.com" target="_blank" rel="noreferrer" class="text-brand-300 font-semibold hover:underline flex items-center gap-1">
-              <span>GitHub</span> <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 3: Evaluate Fairness of Crime Prediction Models -->
-        <div class="project-card card-glass rounded-2xl p-6 flex flex-col justify-between" data-category="ai">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold text-brand-300 bg-brand-500/10 px-2.5 py-1 rounded-full border border-brand-500/20">
-                B.Tech Capstone
-              </span>
-              <span class="text-[11px] font-mono text-zinc-500">Aug — Dec 2023</span>
-            </div>
-
-            <h3 class="text-lg font-bold text-white hover:text-brand-300 transition-colors">
-              Fairness in Spatio-Temporal Prediction
-            </h3>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              B.Tech capstone project under <strong>Prof. Debasis Das</strong> (Department of CSE, IIT Jodhpur). Formulated spatio-temporal Deep Learning architectures (MIST, AIST) to mitigate demographic bias.
-            </p>
-
-            <div class="bg-zinc-900/90 p-3 rounded-xl border border-white/[0.08] text-xs text-zinc-300 space-y-1 font-mono">
-              <div>✦ <strong>Breakthrough:</strong> Successfully enhanced algorithmic demographic fairness metric to <strong>70%</strong>.</div>
-              <div>✦ <strong>Models:</strong> Spatio-temporal graph convolution, attention networks (MIST &amp; AIST).</div>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">PyTorch</span>
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">Fairness AI</span>
-            </div>
-            <a href="#" class="text-brand-300 font-semibold hover:underline flex items-center gap-1">
-              <span>Abstract</span> <span>→</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Project 4: Facial Recognition Attendance System -->
-        <div class="project-card card-glass rounded-2xl p-6 flex flex-col justify-between" data-category="systems">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-mono font-bold text-brand-300 bg-brand-500/10 px-2.5 py-1 rounded-full border border-brand-500/20">
-                Microsoft Engage
-              </span>
-              <span class="text-[11px] font-mono text-zinc-500">May — July 2022</span>
-            </div>
-
-            <h3 class="text-lg font-bold text-white hover:text-brand-300 transition-colors">
-              Vision-Based Automated Attendance Engine
-            </h3>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Contactless student attendance management app using live facial detection, landmark extraction, and real-time verification against trained user profiles.
-            </p>
-
-            <div class="bg-zinc-900/90 p-3 rounded-xl border border-white/[0.08] text-xs text-zinc-300 space-y-1 font-mono">
-              <div>✦ <strong>Vision Stack:</strong> Dlib 68-point facial landmark detector + OpenCV preprocessing.</div>
-              <div>✦ <strong>Dataset:</strong> Automated augmentation trained on 300+ sample frames per person.</div>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">OpenCV</span>
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">Django</span>
-              <span class="aesthetic-chip text-[11px] py-0.5 px-2">Python</span>
-            </div>
-            <a href="https://github.com" target="_blank" rel="noreferrer" class="text-brand-300 font-semibold hover:underline flex items-center gap-1">
-              <span>GitHub</span> <span>→</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ACHIEVEMENTS & LEADERSHIP -->
-    <section id="achievements" class="space-y-6">
-      <div class="flex items-center gap-3">
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-          <span class="text-brand-400">✦</span> Honors &amp; Leadership
-        </h2>
-        <div class="h-px flex-1 bg-white/[0.08]"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Achievements Box -->
-        <div class="card-glass p-6 rounded-2xl space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-300 font-mono flex items-center gap-2">
-            <span>✦</span> Competitive Honors &amp; Rankings
-          </div>
-          <ul class="space-y-3 text-xs sm:text-sm text-zinc-400">
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold">★</span>
-              <div>
-                <strong class="text-zinc-200">JEE MAINS AIR 1879:</strong> Top 0.16% nationwide among <strong class="text-white">1.3 million+ aspirants</strong> (2020).
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold">★</span>
-              <div>
-                <strong class="text-zinc-200">IIT-JEE Advanced AIR 2436:</strong> Among top shortlisted candidates across India (2020).
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold">★</span>
-              <div>
-                <strong class="text-zinc-200">Top 12th Rank:</strong> Ranked 12th in the entire IIT Jodhpur batch of 450+ students.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-brand-400 font-bold">★</span>
-              <div>
-                <strong class="text-zinc-200">CodeChef Global Ranks:</strong> Achieved <strong class="text-white">Global Rank 472</strong> in Starters 16 and <strong class="text-white">Rank 592</strong> in July Cook-off.
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Leadership Box -->
-        <div class="card-glass p-6 rounded-2xl space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-300 font-mono flex items-center gap-2">
-            <span>✦</span> Positions of Responsibility
-          </div>
-          <ul class="space-y-3 text-xs sm:text-sm text-zinc-400">
-            <li class="space-y-0.5">
-              <div class="flex items-center justify-between text-xs">
-                <strong class="text-zinc-200">Student Representative, B.Tech IIT Jodhpur</strong>
-                <span class="font-mono text-zinc-500">2022 — 2023</span>
-              </div>
-              <p class="text-zinc-500 text-xs">Democratically elected to advocate and represent the UG batch of 450+ students in institute affairs.</p>
-            </li>
-            <li class="space-y-0.5">
-              <div class="flex items-center justify-between text-xs">
-                <strong class="text-zinc-200">1st Secretary, E-Sports Club, IIT Jodhpur</strong>
-                <span class="font-mono text-zinc-500">2022 — 2023</span>
-              </div>
-              <p class="text-zinc-500 text-xs">Founding secretary; established official club charter and managed budget exceeding 2 Lakhs INR.</p>
-            </li>
-            <li class="space-y-0.5">
-              <div class="flex items-center justify-between text-xs">
-                <strong class="text-zinc-200">Head of Event Management, IGNUS'23</strong>
-                <span class="font-mono text-zinc-500">2022 — 2023</span>
-              </div>
-              <p class="text-zinc-500 text-xs">Led 50+ organizers across 50+ cultural &amp; technical flagship events, securing 2.5+ Lakhs INR in sponsorship.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION SECTION -->
-    <section id="education" class="space-y-6">
-      <div class="flex items-center gap-3">
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-          <span class="text-brand-400">✦</span> Education
-        </h2>
-        <div class="h-px flex-1 bg-white/[0.08]"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- IIT Jodhpur -->
-        <div class="md:col-span-2 card-glass p-5 rounded-2xl space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-white text-base">Indian Institute of Technology Jodhpur</span>
-            <span class="text-xs font-mono bg-brand-500/15 text-brand-300 border border-brand-500/30 px-2.5 py-0.5 rounded-full font-semibold">2020 — 2024</span>
-          </div>
-          <p class="text-xs sm:text-sm font-mono text-brand-300">
-            Bachelor of Technology (B.Tech) in Computer Science and Engineering
-          </p>
-          <p class="text-xs text-zinc-400">
-            Core focus on distributed systems, operating system design, data structures, and computer networks. Batch representative and tech leader.
-          </p>
-        </div>
-
-        <!-- Schooling -->
-        <div class="card-glass p-5 rounded-2xl space-y-3">
+      <div class="space-y-2.5">
+        <div class="editorial-card rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-zinc-200">Intermediate (Class XII)</span>
-              <span class="font-mono text-zinc-500">2020</span>
-            </div>
-            <p class="text-xs text-zinc-500">RBSE Board · Science &amp; Mathematics</p>
+            <div class="text-sm font-semibold text-white">All India Rank 1879 · JEE Mains</div>
+            <div class="text-xs text-neutral-400">Top 0.16% nationwide among more than 1.3 million aspirants</div>
           </div>
-          <div class="border-t border-white/[0.08] pt-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-zinc-200">Matriculation (Class X)</span>
-              <span class="font-mono text-zinc-500">2018</span>
-            </div>
-            <p class="text-xs text-zinc-500">RBSE Board</p>
+          <span class="text-xs font-mono text-purple-300">2020</span>
+        </div>
+
+        <div class="editorial-card rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <div class="text-sm font-semibold text-white">All India Rank 2436 · IIT-JEE Advanced</div>
+            <div class="text-xs text-neutral-400">Among more than 0.15 million shortlisted candidates across India</div>
           </div>
+          <span class="text-xs font-mono text-purple-300">2020</span>
+        </div>
+
+        <div class="editorial-card rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <div class="text-sm font-semibold text-white">Top 12th Rank · IIT Jodhpur Batch</div>
+            <div class="text-xs text-neutral-400">Among Top 12 JEE rankers in an undergraduate batch of 450+ students</div>
+          </div>
+          <span class="text-xs font-mono text-neutral-500">2020</span>
+        </div>
+
+        <div class="editorial-card rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <div class="text-sm font-semibold text-white">Global Rank 472 &amp; 592 · CodeChef</div>
+            <div class="text-xs text-neutral-400">Achieved in CodeChef Starters 16 and July Cook-off</div>
+          </div>
+          <span class="text-xs font-mono text-neutral-500">2021</span>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE TERMINAL EASTER EGG (AESTHETIC OBSIDIAN + PURPLE) -->
+    <!-- 6. EDUCATION & LEADERSHIP DIRECTORY CARDS -->
+    <section id="education" class="space-y-4">
+      <h2 class="font-serif italic text-3xl text-white flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        <span>Education &amp; Leadership</span>
+      </h2>
+
+      <div class="space-y-2.5">
+        <!-- IIT Jodhpur -->
+        <div class="editorial-card rounded-xl px-4 py-4 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div class="text-sm font-semibold text-white">Indian Institute of Technology Jodhpur</div>
+            <span class="text-xs font-mono text-purple-300">2020 — 2024</span>
+          </div>
+          <div class="text-xs text-neutral-400">B.Tech in Computer Science and Engineering · RBSE Class XII (2020) &amp; Class X (2018)</div>
+          <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-mono text-neutral-400">
+            <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Algorithms</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Operating Systems</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">DBMS</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Computer Networks</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">AI / ML</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Cybersecurity</span>
+            <span class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">Computer Vision</span>
+          </div>
+        </div>
+
+        <!-- Leadership items -->
+        <div class="editorial-card rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <div class="text-sm font-semibold text-white">Student Representative · B.Tech, IIT Jodhpur</div>
+            <div class="text-xs text-neutral-400">Democratically elected to represent the UG batch of 450+ students in institute affairs</div>
+          </div>
+          <span class="text-xs font-mono text-neutral-500">2022 — 2023</span>
+        </div>
+
+        <div class="editorial-card rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <div class="text-sm font-semibold text-white">1st Secretary · E-Sports Club, IIT Jodhpur</div>
+            <div class="text-xs text-neutral-400">Founding secretary; managed an inaugural budget exceeding 2 Lakhs INR</div>
+          </div>
+          <span class="text-xs font-mono text-neutral-500">2022 — 2023</span>
+        </div>
+
+        <div class="editorial-card rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <div class="text-sm font-semibold text-white">Head of Event Management · IGNUS'23</div>
+            <div class="text-xs text-neutral-400">Led 50+ members across 50+ events and brought 2.5+ Lakhs INR in sponsorship</div>
+          </div>
+          <span class="text-xs font-mono text-neutral-500">2022 — 2023</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE SHELL (CLEAN EDITORIAL TERMINAL) -->
     <section id="terminal" class="space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-          <span class="text-brand-400">✦</span> Hemant's Interactive Shell
+        <h2 class="font-serif italic text-3xl text-white flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Terminal</span>
         </h2>
-        <span class="text-xs font-mono text-zinc-500">Try: indexing, commvault, skills, pet</span>
+        <div class="flex items-center gap-1.5 text-[11px] font-mono">
+          <button onclick="runQuickCmd('indexing')" class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 hover:border-purple-500/40 text-purple-300 transition-colors">indexing</button>
+          <button onclick="runQuickCmd('commvault')" class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 hover:border-purple-500/40 text-neutral-400 hover:text-white transition-colors">commvault</button>
+          <button onclick="runQuickCmd('skills')" class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 hover:border-purple-500/40 text-neutral-400 hover:text-white transition-colors">skills</button>
+          <button onclick="runQuickCmd('pet')" class="px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 hover:border-purple-500/40 text-neutral-400 hover:text-white transition-colors">pet</button>
+        </div>
       </div>
 
-      <!-- Terminal Window -->
-      <div class="terminal-shadow bg-[#0B0C12] rounded-2xl border border-white/[0.1] overflow-hidden font-mono text-xs sm:text-sm">
-        <!-- Terminal Header -->
-        <div class="bg-[#12131C] px-4 py-2.5 flex items-center justify-between border-b border-white/[0.08]">
+      <div class="bg-[#0e0e11] rounded-2xl border border-neutral-800 overflow-hidden font-mono text-xs sm:text-[13px] shadow-2xl">
+        <div class="bg-[#141418] px-4 py-2.5 flex items-center justify-between border-b border-neutral-800">
           <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-zinc-700 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-zinc-700 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-brand-500/60 inline-block"></span>
-            <span class="text-zinc-400 text-xs ml-2">hemant@commvault ~ zsh</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-neutral-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-neutral-700"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-500/70"></span>
+            <span class="text-neutral-500 text-xs ml-2">hemant@commvault ~ zsh</span>
           </div>
-          <span class="text-[11px] text-zinc-500">v4.0.0</span>
+          <span class="text-[11px] text-neutral-600">hemant.sh</span>
         </div>
 
-        <!-- Terminal Output -->
-        <div id="terminal-screen" class="p-4 sm:p-5 text-zinc-300 space-y-2 max-h-72 overflow-y-auto">
-          <div class="text-zinc-400 leading-relaxed">
-            Welcome to Hemant's shell. Type <span class="text-brand-300 font-semibold">indexing</span> for the C-Tree architecture, <span class="text-brand-300 font-semibold">commvault</span> for work overview, or <span class="text-brand-300 font-semibold">help</span>.
+        <div id="terminal-screen" class="p-4 text-neutral-300 space-y-2 max-h-60 overflow-y-auto">
+          <div class="text-neutral-400">
+            Type <span class="text-purple-300">indexing</span>, <span class="text-purple-300">commvault</span>, <span class="text-purple-300">achievements</span>, or <span class="text-purple-300">help</span>.
           </div>
         </div>
 
-        <!-- Terminal Input -->
-        <div class="px-4 py-3 bg-[#08090E] border-t border-white/[0.08] flex items-center gap-2">
-          <span class="text-brand-400 font-semibold">➜</span>
-          <span class="text-zinc-500 font-semibold">~</span>
-          <input 
-            type="text" 
-            id="terminal-input" 
-            class="flex-1 bg-transparent border-none outline-none text-zinc-100 placeholder-zinc-600 focus:ring-0 text-xs sm:text-sm font-mono"
-            placeholder="Type 'indexing' or 'help' and press Enter..."
+        <div class="px-4 py-3 bg-[#0a0a0d] border-t border-neutral-800 flex items-center gap-2">
+          <span class="text-purple-400 font-semibold">➜</span>
+          <span class="text-neutral-500">~</span>
+          <input
+            type="text"
+            id="terminal-input"
+            class="flex-1 bg-transparent border-none outline-none text-white placeholder-neutral-600 text-xs sm:text-[13px] font-mono"
+            placeholder="Type a command and press Enter..."
             autocomplete="off"
             spellcheck="false"
           >
-          <button onclick="handleTerminalSubmit()" class="px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-mono transition-colors">
+          <button onclick="handleTerminalSubmit()" class="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs transition-colors">
             Run
           </button>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="space-y-6">
-      <div class="card-glass p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden border border-brand-500/25 shadow-2xl">
-        <div class="absolute -top-12 -left-12 w-48 h-48 bg-brand-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-brand-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-lg mx-auto space-y-4">
-          <div class="inline-block p-3 rounded-2xl bg-zinc-900 border border-white/[0.08] text-brand-300 text-xl font-mono">
-            ✉
-          </div>
-
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Let's build together.
-          </h2>
-
-          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
-            Based in Bangalore, India. Always open to discussing distributed indexing, cloud performance, or new engineering opportunities.
-          </p>
-
-          <!-- Contact details pill list -->
-          <div class="flex flex-wrap items-center justify-center gap-2 pt-1 font-mono text-xs">
-            <span class="bg-zinc-900 border border-white/[0.08] px-3 py-1 rounded-full text-zinc-300">
-              bhemant400@gmail.com
-            </span>
-            <span class="bg-zinc-900 border border-white/[0.08] px-3 py-1 rounded-full text-zinc-300">
-              +91-9358948933
-            </span>
-            <span class="bg-zinc-900 border border-white/[0.08] px-3 py-1 rounded-full text-zinc-300">
-              Bangalore, India
-            </span>
-          </div>
-
-          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="mailto:bhemant400@gmail.com" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2">
-              <span>Send an Email</span>
-              <span>→</span>
-            </a>
-            <button onclick="copyPhone()" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-zinc-900 text-zinc-200 hover:text-white font-semibold text-xs sm:text-sm border border-white/[0.08] hover:border-brand-500/40 transition-colors flex items-center justify-center gap-2">
-              <span>Copy Phone</span>
-            </button>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-zinc-900 text-zinc-200 hover:text-white font-semibold text-xs sm:text-sm border border-white/[0.08] hover:border-brand-500/40 transition-colors flex items-center justify-center gap-2">
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-zinc-900 text-zinc-200 hover:text-white font-semibold text-xs sm:text-sm border border-white/[0.08] hover:border-brand-500/40 transition-colors flex items-center justify-center gap-2">
-              <span>GitHub</span>
-            </a>
-          </div>
-        </div>
+    <!-- 8. QUOTE BOX (mohanx.in style) -->
+    <section class="pt-2">
+      <div class="relative rounded-xl border border-neutral-800 bg-[#121215] px-6 py-8 text-center overflow-hidden">
+        <span class="absolute -top-4 left-4 font-serif text-8xl text-neutral-800/80 select-none pointer-events-none">“</span>
+        <blockquote class="relative z-10 font-serif italic text-xl sm:text-2xl text-neutral-200 max-w-xl mx-auto">
+          “Simplicity is prerequisite for reliability.”
+        </blockquote>
+        <p class="relative z-10 mt-2 text-xs font-mono text-neutral-500">— Edsger W. Dijkstra</p>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="max-w-5xl mx-auto px-4 py-12 text-center text-xs font-mono text-zinc-500 border-t border-white/[0.08] space-y-2">
-    <p>Hemant Bansal · IIT Jodhpur '24 · Commvault</p>
-    <p class="text-zinc-600">Hosted locally on port 8000</p>
+  <!-- 9. EDITORIAL FOOTER (mohanx.in style with Connect with me) -->
+  <footer id="connect" class="bg-neutral-950 border-t border-neutral-800 pt-14 pb-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-5 space-y-12">
+
+      <!-- Top CTA Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500">
+            CONNECT WITH ME
+          </div>
+          <a href="mailto:bhemant400@gmail.com" class="font-serif italic text-4xl sm:text-5xl text-white hover:text-purple-300 transition-colors inline-flex items-center gap-2 group">
+            <span>Let's talk</span>
+            <span class="text-purple-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+          </a>
+        </div>
+        <p class="text-xs text-neutral-400 max-w-xs leading-relaxed">
+          Software Engineer based in Bangalore, India. Open to conversations on distributed indexing, cloud systems, and resilient architectures.
+        </p>
+      </div>
+
+      <!-- Middle 2-Column Directory Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-neutral-900">
+        <div class="space-y-3">
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500">EXPLORE</div>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-neutral-400">
+            <a href="#hero" class="hover:text-white transition-colors">Home</a>
+            <a href="#skills" class="hover:text-white transition-colors">Tech Stack</a>
+            <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+            <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+            <a href="#achievements" class="hover:text-white transition-colors">Achievements</a>
+            <a href="#education" class="hover:text-white transition-colors">Education</a>
+            <a href="#terminal" class="hover:text-white transition-colors">Terminal</a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500">ELSEWHERE</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="mailto:bhemant400@gmail.com" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-xs font-mono text-neutral-300 hover:text-white transition-all">Email</a>
+            <button onclick="copyPhone()" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-xs font-mono text-neutral-300 hover:text-white transition-all">Phone</button>
+            <a href="https://github.com" target="_blank" rel="noreferrer" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-xs font-mono text-neutral-300 hover:text-white transition-all">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-purple-500/40 text-xs font-mono text-neutral-300 hover:text-white transition-all">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-500 font-mono">
+        <span>© 2026 Hemant Bansal. All rights reserved.</span>
+        <span>IIT Jodhpur '24 · Bangalore</span>
+      </div>
+
+    </div>
   </footer>
 
-  <!-- Toast Container -->
-  <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 text-white px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-mono z-50 flex items-center gap-2 border border-brand-500/40">
-    <span id="toast-icon" class="text-brand-400">✦</span>
-    <span id="toast-message">Copied!</span>
+  <!-- FLOATING BOTTOM DOCK (mohanx.in macOS-style dock, dark only, standard cursor) -->
+  <nav aria-label="Main navigation" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50">
+    <div class="h-14 w-max rounded-3xl px-2.5 py-2 flex items-center gap-2 bg-neutral-900/90 backdrop-blur-xl ring-1 ring-neutral-700/80 shadow-2xl">
+      <a href="#hero" title="Home" aria-label="Home" class="dock-item w-10 h-10 rounded-2xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-center text-neutral-300 hover:text-purple-400 hover:border-purple-500/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      </a>
+
+      <a href="#projects" title="Projects" aria-label="Projects" class="dock-item w-10 h-10 rounded-2xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-center text-neutral-300 hover:text-purple-400 hover:border-purple-500/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+      </a>
+
+      <a href="#experience" title="Experience" aria-label="Experience" class="dock-item w-10 h-10 rounded-2xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-center text-neutral-300 hover:text-purple-400 hover:border-purple-500/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </a>
+
+      <a href="#skills" title="Tech Stack" aria-label="Tech Stack" class="dock-item w-10 h-10 rounded-2xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-center text-neutral-300 hover:text-purple-400 hover:border-purple-500/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+      </a>
+
+      <a href="#terminal" title="Terminal" aria-label="Terminal" class="dock-item w-10 h-10 rounded-2xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-center text-neutral-300 hover:text-purple-400 hover:border-purple-500/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      </a>
+
+      <div class="w-px h-6 bg-neutral-700 mx-0.5"></div>
+
+      <a href="#connect" class="h-10 px-3.5 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-200 hover:text-white text-xs font-mono flex items-center gap-1.5 transition-all">
+        <span>Connect</span>
+        <span>→</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 right-5 transform translate-y-16 opacity-0 transition-all duration-300 bg-neutral-900 text-neutral-100 px-4 py-2 rounded-xl shadow-2xl text-xs font-mono z-50 flex items-center gap-2 border border-purple-500/40 pointer-events-none">
+    <span class="text-purple-400">✦</span>
+    <span id="toast-message">Copied</span>
   </div>
 
-  <style>
-    .filter-btn {
-      padding: 4px 12px;
-      border-radius: 9999px;
-      background-color: transparent;
-      color: #71717A;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-    .filter-btn:hover {
-      color: #E4E4E7;
-    }
-    .active-filter {
-      background-color: rgba(168, 85, 247, 0.15);
-      border-color: rgba(168, 85, 247, 0.4);
-      color: #D8B4FE !important;
-      font-weight: 600;
-    }
-  </style>
-
   <script>
-    // Toast helper
-    function showToast(message, icon = '✦') {
-      const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toast-message');
-      const toastIcon = document.getElementById('toast-icon');
-      
-      toastMessage.textContent = message;
-      toastIcon.textContent = icon;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
+    // Rotating role cycler
+    const roles = [
+      'Cloud Playback Architect',
+      'Distributed Systems Builder',
+      "IIT Jodhpur CSE '24"
+    ];
+    let roleIdx = 0;
+    const roleEl = document.getElementById('rotating-role');
+    setInterval(() => {
+      roleEl.classList.add('role-hidden');
+      setTimeout(() => {
+        roleIdx = (roleIdx + 1) % roles.length;
+        roleEl.textContent = roles[roleIdx];
+        roleEl.classList.remove('role-hidden');
+      }, 300);
+    }, 3200);
 
+    // Toast notification
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
       setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2500);
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2200);
     }
 
-    // Copy Email
+    // Copy email & phone
     function copyEmail() {
-      const email = 'bhemant400@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        const textSpan = document.getElementById('copy-email-text');
-        const iconSpan = document.getElementById('copy-email-icon');
-        const prevText = textSpan.textContent;
-        textSpan.textContent = 'Copied!';
-        iconSpan.textContent = '✓';
-        showToast('Email copied: bhemant400@gmail.com');
-        setTimeout(() => {
-          textSpan.textContent = prevText;
-          iconSpan.textContent = '⎘';
-        }, 2000);
-      }).catch(() => {
-        showToast('Could not copy email');
+      navigator.clipboard.writeText('bhemant400@gmail.com').then(() => {
+        const el = document.getElementById('copy-email-text');
+        const prev = el.textContent;
+        el.textContent = 'Copied!';
+        showToast('Copied email: bhemant400@gmail.com');
+        setTimeout(() => { el.textContent = prev; }, 1800);
       });
     }
 
-    // Copy Phone
     function copyPhone() {
-      const phone = '+91-9358948933';
-      navigator.clipboard.writeText(phone).then(() => {
-        showToast('Phone copied: +91-9358948933');
-      }).catch(() => {
-        showToast('Could not copy phone');
+      navigator.clipboard.writeText('+91-9358948933').then(() => {
+        showToast('Copied phone: +91-9358948933');
       });
     }
 
-    // Mascot pet animation
-    let petCount = 0;
+    // Mascot pet
+    let pets = 0;
     function petMascot() {
-      petCount++;
-      const heart = document.getElementById('pet-heart');
-      heart.classList.remove('opacity-0');
-      heart.classList.add('opacity-100');
-      
-      const reactions = [
-        "Purr... *happy cat noises*",
-        "*purrs softly* 💜",
-        "C-Tree indexing mechanism running at 50% faster speeds!",
-        "70K+ enterprise endpoints backed up smoothly."
+      pets++;
+      const lines = [
+        'Purr... C-Tree indexing running smoothly.',
+        'Purr! 70K+ enterprise endpoints indexed.',
+        'Meow~ +50% restore speed achieved!'
       ];
-      
-      showToast(reactions[petCount % reactions.length]);
-
-      setTimeout(() => {
-        heart.classList.remove('opacity-100');
-        heart.classList.add('opacity-0');
-      }, 1500);
+      showToast(lines[pets % lines.length]);
     }
 
-    // Project filtering
+    // Experience accordion toggle
+    function toggleExp(id) {
+      const content = document.getElementById(id);
+      const btn = document.getElementById('btn-' + id);
+      const icon = btn.querySelector('svg');
+      const isHidden = content.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      icon.classList.toggle('rotate-180', !isHidden);
+    }
+
+    // Project filter
     function filterProjects(category) {
       const cards = document.querySelectorAll('.project-card');
-      const buttons = document.querySelectorAll('.filter-btn');
-
-      buttons.forEach(btn => btn.classList.remove('active-filter'));
-      document.getElementById(`btn-filter-${category}`).classList.add('active-filter');
+      ['all', 'systems', 'fullstack', 'ai'].forEach(cat => {
+        const btn = document.getElementById('filter-' + cat);
+        if (cat === category) {
+          btn.className = 'px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 transition-colors';
+        } else {
+          btn.className = 'px-2.5 py-0.5 rounded-full text-neutral-400 hover:text-white transition-colors';
+        }
+      });
 
       cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
+        if (category === 'all' || card.dataset.category === category) {
           card.classList.remove('hidden');
         } else {
           card.classList.add('hidden');
@@ -1145,108 +1021,103 @@
       });
     }
 
-    // Terminal Commands
+    // Project Grid / List view toggle
+    function setProjectView(mode) {
+      const container = document.getElementById('projects-container');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const listBtn = document.getElementById('view-list-btn');
+      const thumbs = document.querySelectorAll('.project-thumb');
+
+      if (mode === 'list') {
+        container.className = 'grid grid-cols-1 gap-3.5';
+        thumbs.forEach(t => t.classList.add('hidden'));
+        listBtn.className = 'p-1.5 rounded bg-neutral-800 text-white transition-colors';
+        gridBtn.className = 'p-1.5 rounded text-neutral-500 hover:text-white transition-colors';
+      } else {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-5';
+        thumbs.forEach(t => t.classList.remove('hidden'));
+        gridBtn.className = 'p-1.5 rounded bg-neutral-800 text-white transition-colors';
+        listBtn.className = 'p-1.5 rounded text-neutral-500 hover:text-white transition-colors';
+      }
+    }
+
+    // Interactive Terminal
     const terminalInput = document.getElementById('terminal-input');
     const terminalScreen = document.getElementById('terminal-screen');
 
     const commands = {
-      help: () => `Commands:
-  • <span class="text-brand-300">indexing</span>     : C-Tree indexing mechanisms & Solr migration details
-  • <span class="text-brand-300">commvault</span>    : Engineering scope & metrics
-  • <span class="text-brand-300">skills</span>       : Full technical stack
-  • <span class="text-brand-300">projects</span>     : Core projects
-  • <span class="text-brand-300">achievements</span> : JEE Mains/Advanced & CodeChef
-  • <span class="text-brand-300">leadership</span>   : IIT Jodhpur representative & secretary
-  • <span class="text-brand-300">contact</span>      : Email, phone, location
-  • <span class="text-brand-300">pet</span>          : Pet mascot
-  • <span class="text-brand-300">clear</span>        : Clear output`,
-
-      indexing: () => `<span class="text-brand-300 font-bold">⚡ CLOUD ENDPOINT INDEXING MECHANISMS:</span>
-• <strong class="text-white">Architecture Shift:</strong> Replaced Apache Solr with C-Tree DBengine for backup indexing & playback.
-• <strong class="text-white">Performance Win:</strong> 50% improvement in restore performance & browse efficiency.
-• <strong class="text-white">Enterprise Scale:</strong> Deployed across 70,000+ active enterprise endpoints.
-• <strong class="text-white">Validation:</strong> 20 browser automation tests for cross-indexing validation + 40 SDK tests (90% pass rate).`,
-
-      commvault: () => `Commvault (Feb 2024 — Present) | Software Engineer, Bangalore:
-• Architected C-Tree DBengine indexing mechanism, replacing Solr (50% speedup).
-• Self-service RBAC permissions module -> 25% reduction in admin tickets.
-• REST APIs for cloud network bandwidth throttling during backup jobs.
-• 20 browser automation tests + 40 SDK automation cases (90% runtime success).
-• Resolved 56 enterprise-tier escalations across 10 data agents.`,
-
-      skills: () => `Languages    : C++, Python, Java, Go, JavaScript, SQL, R
-Cloud & Infra: C-Tree DBengine, Solr, Azure, AWS, Docker, Linux/Unix, Splunk
-Frameworks   : ReactJS, NodeJS, ExpressJS, FastAPI, Django, MongoDB, MySQL
-Tools        : Git, Postman, Selenium, PowerShell, REST APIs`,
-
-      projects: () => `1. CPU Scheduling Visualizer (IIT Jodhpur) - 7 OS algorithms simulated with Gantt charts.
-2. Income Expense Tracker - Full-stack financial insights platform (React, Node, FastAPI).
-3. Fairness in Crime Prediction - Spatio-temporal Deep Learning (MIST/AIST) reaching 70% fairness.
-4. Attendance via Facial Recognition - OpenCV & Dlib system trained on 300+ images/user.`,
-
-      achievements: () => `★ JEE MAINS 2020    : AIR 1879 (Top 0.16% among 1.3 million+ aspirants)
-★ IIT-JEE Advanced  : AIR 2436 (Shortlisted top candidates)
-★ Batch Rank        : Top 12th Rank in IIT Jodhpur (450+ students)
-★ CodeChef Global   : Rank 472 (Starters 16) & Rank 592 (July Cook-off)`,
-
-      leadership: () => `• Student Representative, B.Tech, IIT Jodhpur (2022-2023) - Elected by 450+ batchmates.
-• 1st Secretary, E-sports Club, IIT Jodhpur - Managed 2 Lakhs+ INR budget.
-• Head, Event Management, IGNUS'23 - Led 50+ members across 50+ events, 2.5L+ sponsorship.`,
-
-      contact: () => `Email    : bhemant400@gmail.com
-Phone    : +91-9358948933
-Location : Bangalore, India`,
-
+      help: () => `Commands: indexing, commvault, skills, projects, achievements, leadership, contact, pet, clear`,
+      indexing: () => `<span class="text-purple-300 font-semibold">Cloud Endpoint Indexing &amp; Playback:</span>
+• Replaced Apache Solr with C-Tree DBengine
+• 50% faster restore performance &amp; browse efficiency across 70K+ laptops
+• 20 browser automation + 40 SDK validation testcases (90% pass rate)`,
+      commvault: () => `Commvault (Feb 2024 — Present) | Software Engineer, Bangalore
+• C-Tree DBengine indexing migration (+50% speed)
+• Self-service RBAC permissions (-25% admin tickets)
+• Cloud bandwidth throttling REST APIs &amp; 56 enterprise escalation RCAs`,
+      skills: () => `C/C++, Python, Java, Go, JavaScript, SQL, R | C-Tree DBengine, Solr, Azure, AWS, Docker, Linux | React, Node, Express, FastAPI, Django, MongoDB, MySQL, Selenium`,
+      projects: () => `1. CPU Scheduling Visualizer (7 OS algorithms)
+2. Income Expense Tracker (React, Node, FastAPI, MongoDB)
+3. Fairness in Crime Prediction (MIST/AIST, 70% fairness)
+4. Facial Recognition Attendance System (OpenCV, Dlib, Django)`,
+      achievements: () => `• AIR 1879 in JEE Mains (Top 0.16% of 1.3M+)
+• AIR 2436 in IIT-JEE Advanced
+• Top 12th Rank in IIT Jodhpur batch (450+ students)
+• CodeChef Global Rank 472 &amp; 592`,
+      leadership: () => `• Student Representative, B.Tech IIT Jodhpur (450+ students)
+• 1st Secretary, E-Sports Club (2L+ INR budget)
+• Head, Event Management, IGNUS'23 (50+ members, 50+ events, 2.5L+ sponsorship)`,
+      contact: () => `Email: bhemant400@gmail.com | Phone: +91-9358948933 | Bangalore, India`,
       pet: () => {
         petMascot();
-        return `   /\\_/\\  
-  ( o.o )  < Purrr! C-Tree indexing running at peak efficiency! 🐾
-   > ^ <   `;
+        return ` /\\_/\\\n( o.o )  Purr! Indexing at peak efficiency.\n > ^ <`;
       },
-
       clear: () => {
         terminalScreen.innerHTML = '';
         return null;
       }
     };
 
+    function runQuickCmd(cmd) {
+      terminalInput.value = cmd;
+      handleTerminalSubmit();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+    }
+
     function handleTerminalSubmit() {
-      const rawCmd = terminalInput.value.trim();
-      if (!rawCmd) return;
+      const raw = terminalInput.value.trim();
+      if (!raw) return;
+      const cmd = raw.toLowerCase();
 
-      const cmd = rawCmd.toLowerCase();
-
-      const cmdRow = document.createElement('div');
-      cmdRow.innerHTML = `<span class="text-brand-400">➜</span> <span class="text-zinc-500">~</span> <span class="text-zinc-100">${escapeHtml(rawCmd)}</span>`;
-      terminalScreen.appendChild(cmdRow);
+      const cmdEl = document.createElement('div');
+      cmdEl.innerHTML = `<span class="text-purple-400">➜</span> <span class="text-neutral-500">~</span> <span class="text-white">${escapeHtml(raw)}</span>`;
+      terminalScreen.appendChild(cmdEl);
 
       if (commands[cmd]) {
-        const result = commands[cmd]();
-        if (result !== null) {
-          const resRow = document.createElement('div');
-          resRow.className = 'text-zinc-300 pl-4 py-1 leading-relaxed whitespace-pre-wrap';
-          resRow.innerHTML = result;
-          terminalScreen.appendChild(resRow);
+        const out = commands[cmd]();
+        if (out !== null) {
+          const outEl = document.createElement('div');
+          outEl.className = 'text-neutral-400 pl-4 py-1 whitespace-pre-wrap leading-relaxed';
+          outEl.innerHTML = out;
+          terminalScreen.appendChild(outEl);
         }
       } else {
-        const errRow = document.createElement('div');
-        errRow.className = 'text-brand-400 pl-4 py-1';
-        errRow.innerHTML = `command not found: ${escapeHtml(rawCmd)}. Type <span class="text-brand-300">help</span> for available commands.`;
-        terminalScreen.appendChild(errRow);
+        const errEl = document.createElement('div');
+        errEl.className = 'text-purple-300 pl-4 py-1';
+        errEl.innerHTML = `command not found: ${escapeHtml(raw)}. Try <span class="text-white">help</span>.`;
+        terminalScreen.appendChild(errEl);
       }
 
       terminalInput.value = '';
       terminalScreen.scrollTop = terminalScreen.scrollHeight;
     }
 
-    terminalInput.addEventListener('keydown', (e) => {
+    terminalInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') handleTerminalSubmit();
     });
-
-    function escapeHtml(text) {
-      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-      return text.replace(/[&<>"']/g, m => map[m]);
-    }
   </script>
 </body>
 </html>
