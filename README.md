@@ -1,6 +1,6 @@
 # Hemant Bansal — Technical Portfolio
 
-Personal technical portfolio for **Hemant Bansal** (Software Engineer @ Commvault, IIT Jodhpur B.Tech CSE '24), deployed on Vercel at **[portfolio-hemban.vercel.app](https://portfolio-hemban.vercel.app)**.
+Personal technical portfolio for **Hemant Bansal** (Software Engineer, previously at Commvault; IIT Jodhpur B.Tech CSE '24), deployed on Vercel at **[portfolio-hemban.vercel.app](https://portfolio-hemban.vercel.app)**.
 
 Single-file site: everything lives in `index.html` (Tailwind via CDN, no build step).
 
