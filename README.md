@@ -20,7 +20,7 @@ The site ships with **light and dark themes** and a toggle in both the sticky he
 - **Indexing Mechanisms Spotlight**: Highlights the Commvault Solr → C-Tree DBengine indexing & playback migration (**50% faster restore/browse across 70K+ enterprise laptops**).
 - **Continuous Tech Stack Marquee**: Bi-directional infinite pill marquee covering C/C++, Python, Java, Go, C-Tree DBengine, Azure, AWS, Docker, React, FastAPI, Django, and OpenCV/Dlib — each pill carries a brand-coloured logo. Logos are inline SVG `<symbol>`s in a single sprite near the top of `<body>`, referenced by `<use>` from both the marquee and the Tools row, so each mark is defined once.
 - **Projects Grid & List Toggle**: Category filters plus grid/list views, linked to live deployments and GitHub repositories (`CPU-Scheduler-Visualizer`, `Income-Expense-Tracker`, `Attendance-system-using-face-recognition`, and B.Tech Fairness thesis).
-- **Experience, Achievements, Education & Shell**: Expandable experience timeline (Commvault & Microsoft Engage), JEE Mains/Advanced & CodeChef rankings, IIT Jodhpur coursework & leadership, interactive `hemant.sh` terminal, and a floating bottom navigation dock with scroll-spy and hover labels (Home, Tech Stack, Projects, Resume, Experience, Terminal, Theme, Connect).
+- **Experience, Achievements, Education & Shell**: Expandable experience timeline (Commvault & Microsoft Engage), JEE Mains/Advanced & CodeChef rankings, IIT Jodhpur coursework & leadership, interactive `hemant.sh` terminal, and a floating bottom navigation dock with scroll-spy and hover labels (Home, Resume, Tech Stack, Projects, Experience, Terminal, Theme, Connect).
 - **Resume**: `resume.pdf` is served from the repo root and linked from the dock.
 
 ## Local Preview
