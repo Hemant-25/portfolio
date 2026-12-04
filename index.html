@@ -910,7 +910,7 @@
           <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-ink2">
             <span>Software Engineer · ex-Commvault ·</span>
             <span id="rotating-role" class="role-fade text-ink2 font-mono text-xs sm:text-sm">
-              Cloud Playback Architect
+              Distributed Systems Builder
             </span>
           </div>
         </div>
@@ -1867,7 +1867,6 @@
   <script>
     // Rotating role cycler
     const roles = [
-      'Cloud Playback Architect',
       'Distributed Systems Builder',
       "IIT Jodhpur CSE '24",
       'Full-Stack Developer',
@@ -1886,7 +1885,7 @@
         roleEl.textContent = roles[roleIdx];
         roleEl.classList.remove('role-hidden');
       }, 300);
-    }, 3200);
+    }, 2667); // 20% faster than the original 3200ms
 
     // Toast notification
     function showToast(msg) {
