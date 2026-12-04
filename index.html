@@ -49,7 +49,7 @@
           },
           colors: {
             /* Semantic surfaces & text — driven by CSS variables, swap per theme */
-            base:    tok('--c-base'),
+            page:    tok('--c-page'),
             surface: tok('--c-surface'),
             raise:   tok('--c-raise'),
             well:    tok('--c-well'),
@@ -104,7 +104,7 @@
     /* ───────────── Theme tokens ───────────── */
     :root {
       /* Light / paper */
-      --c-base: 250 249 247;
+      --c-page: 250 249 247;
       --c-surface: 255 255 255;
       --c-raise: 241 239 234;
       --c-well: 246 244 240;
@@ -138,7 +138,7 @@
 
     html.dark {
       /* Dark / obsidian */
-      --c-base: 9 9 11;
+      --c-page: 9 9 11;
       --c-surface: 20 20 24;
       --c-raise: 35 35 41;
       --c-well: 14 14 18;
@@ -171,7 +171,7 @@
     }
 
     html, body {
-      background-color: rgb(var(--c-base));
+      background-color: rgb(var(--c-page));
       color: rgb(var(--c-ink));
     }
 
@@ -250,11 +250,11 @@
 
     /* ───────────── Scrollbar ───────────── */
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: rgb(var(--c-base)); }
+    ::-webkit-scrollbar-track { background: rgb(var(--c-page)); }
     ::-webkit-scrollbar-thumb {
       background: rgb(var(--c-line2));
       border-radius: 9999px;
-      border: 2px solid rgb(var(--c-base));
+      border: 2px solid rgb(var(--c-page));
     }
     ::-webkit-scrollbar-thumb:hover { background: rgb(var(--p500) / .6); }
 
@@ -385,7 +385,7 @@
     .console-btn:hover { background: #3a3a44; }
 
     /* ───────────── Theme-aware SVG paint ───────────── */
-    .f-base    { fill: rgb(var(--c-base)); }
+    .f-page    { fill: rgb(var(--c-page)); }
     .f-surface { fill: rgb(var(--c-surface)); }
     .f-raise   { fill: rgb(var(--c-raise)); }
     .f-well    { fill: rgb(var(--c-well)); }
@@ -451,7 +451,7 @@
     }
   </style>
 </head>
-<body class="bg-base text-ink font-sans antialiased min-h-screen selection:bg-purple-500/30 selection:text-purple-200">
+<body class="bg-page text-ink font-sans antialiased min-h-screen selection:bg-purple-500/30 selection:text-purple-200">
 
   <!-- Ambient layers -->
   <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
@@ -459,7 +459,7 @@
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Sticky Top Header Bar -->
-  <header class="sticky top-0 z-40 border-b border-line/60 bg-base/80 backdrop-blur-xl supports-[backdrop-filter]:bg-base/60">
+  <header class="sticky top-0 z-40 border-b border-line/60 bg-page/80 backdrop-blur-xl supports-[backdrop-filter]:bg-page/60">
     <div class="max-w-3xl mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
     <a href="#hero" class="flex items-center gap-2.5 group">
       <span class="w-7 h-7 rounded-full bg-surface border border-line group-hover:border-purple-500/50 flex items-center justify-center text-[11px] font-mono font-semibold text-purple-300 transition-colors">
@@ -544,11 +544,11 @@
           <path class="f-ridge-front" d="M0 228 Q 220 180 460 215 T 800 198 L 800 260 L 0 260 Z"/>
         </svg>
 
-        <div class="absolute inset-0 bg-gradient-to-t from-base/70 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-page/70 via-transparent to-transparent"></div>
 
         <!-- Architectural banner watermark -->
         <div class="absolute right-4 top-4 select-none">
-          <div class="rounded-xl bg-base/70 backdrop-blur-md border border-line px-3 py-2 text-right font-mono text-[10px] sm:text-[11px] space-y-0.5 shadow-sm">
+          <div class="rounded-xl bg-page/70 backdrop-blur-md border border-line px-3 py-2 text-right font-mono text-[10px] sm:text-[11px] space-y-0.5 shadow-sm">
             <div class="text-purple-400 font-medium">C-Tree DBengine · Solr Migration</div>
             <div class="text-ink3">70K+ Endpoints · 50% Restore Speedup</div>
           </div>
@@ -559,7 +559,7 @@
       <div class="flex items-end justify-between px-2 sm:px-4 -mt-12 sm:-mt-14 relative z-10">
         <div class="flex items-end gap-3">
           <!-- Cat Coder Circular Avatar (clickable to pet) -->
-          <button onclick="petMascot()" title="Click to pet" aria-label="Pet the mascot" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-surface border-4 border-base ring-1 ring-line hover:ring-purple-500/60 flex items-center justify-center overflow-hidden shadow-xl transition-all group">
+          <button onclick="petMascot()" title="Click to pet" aria-label="Pet the mascot" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-surface border-4 border-page ring-1 ring-line hover:ring-purple-500/60 flex items-center justify-center overflow-hidden shadow-xl transition-all group">
             <svg class="w-20 h-20 group-hover:scale-105 transition-transform" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
               <polygon points="50,60 30,15 80,45" class="f-raise s-ink3" stroke-width="4" stroke-linejoin="round"/>
               <polygon points="45,55 35,28 70,45" class="f-p500" opacity="0.7"/>
@@ -615,18 +615,9 @@
             </svg>
           </div>
 
-          <!-- Figma-style selection box around primary role + rotating role -->
+          <!-- Role line + rotating role -->
           <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-ink2">
             <span>Software Engineer @ Commvault ·</span>
-            <!-- Selection frame with 4 corner anchors -->
-            <span class="relative inline-block px-2 py-0.5 border border-purple-500/80 bg-purple-500/10 text-ink font-medium text-xs sm:text-sm">
-              <span class="absolute -top-1 -left-1 w-1.5 h-1.5 bg-purple-400"></span>
-              <span class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-purple-400"></span>
-              <span class="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-purple-400"></span>
-              <span class="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-purple-400"></span>
-              Distributed Indexing Engineer
-            </span>
-            <span class="text-ink4">&amp;</span>
             <span id="rotating-role" class="role-fade text-ink2 font-mono text-xs sm:text-sm">
               Cloud Playback Architect
             </span>
@@ -635,7 +626,7 @@
 
         <!-- Direct Technical Intro (Indexing Mechanisms Highlighted, No Passionate Paragraph) -->
         <p class="text-sm sm:text-[15px] text-ink2 leading-relaxed max-w-2xl">
-          Focused on <span class="text-ink font-medium underline decoration-purple-500/80 underline-offset-4">cloud endpoint indexing mechanisms</span> and high-throughput playback engines. Replaced Apache Solr with <strong class="text-purple-300 font-medium">C-Tree DBengine</strong>, accelerating restore performance and browse efficiency by <strong class="text-ink font-medium">50% across 70K+ enterprise laptops</strong>.
+          Focused on <span class="text-ink font-medium">cloud endpoint indexing mechanisms</span> and high-throughput playback engines. Replaced Apache Solr with <strong class="text-purple-300 font-medium">C-Tree DBengine</strong>, accelerating restore performance and browse efficiency by <strong class="text-ink font-medium">50% across 70K+ enterprise laptops</strong>.
         </p>
 
         <!-- Minimal Icon Social / Contact Action Row -->
@@ -696,8 +687,8 @@
 
       <!-- Infinite Marquee with Smooth Edge Fades -->
       <div class="marquee-wrap relative overflow-hidden py-2 space-y-2.5">
-        <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-base to-transparent z-10 pointer-events-none"></div>
-        <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-base to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-page to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-page to-transparent z-10 pointer-events-none"></div>
 
         <!-- Row 1 -->
         <div class="marquee-track flex items-center gap-2.5">
@@ -1130,7 +1121,7 @@
         <!-- Commvault -->
         <div class="relative space-y-3">
           <!-- Timeline node -->
-          <span class="absolute -left-[29px] sm:-left-[33px] top-1.5 w-3 h-3 rounded-full bg-purple-400 ring-4 ring-base"></span>
+          <span class="absolute -left-[29px] sm:-left-[33px] top-1.5 w-3 h-3 rounded-full bg-purple-400 ring-4 ring-page"></span>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div>
@@ -1194,7 +1185,7 @@
 
         <!-- Microsoft Engage -->
         <div class="relative space-y-3">
-          <span class="absolute -left-[29px] sm:-left-[33px] top-1.5 w-3 h-3 rounded-full bg-line2 ring-4 ring-base"></span>
+          <span class="absolute -left-[29px] sm:-left-[33px] top-1.5 w-3 h-3 rounded-full bg-line2 ring-4 ring-page"></span>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div>
