@@ -259,6 +259,29 @@
     ::-webkit-scrollbar-thumb:hover { background: rgb(var(--p500) / .6); }
 
     /* ───────────── Marquee ───────────── */
+    /* These keyframes must live here: Tailwind only emits the ones in its
+       config when an animate-* utility uses them, and this CSS names them
+       directly, so without these the tracks sit still. */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes marqueeReverse {
+      from { transform: translateX(-50%); }
+      to   { transform: translateX(0); }
+    }
+
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      white-space: nowrap;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+    .tech-pill:hover { border-color: rgb(var(--p500) / .5); }
+    .tech-logo { width: 15px; height: 15px; flex: 0 0 auto; }
+    .tool-logo { width: 24px; height: 24px; flex: 0 0 auto; transition: transform .2s ease; }
+
     .marquee-track {
       display: flex;
       width: max-content;
@@ -499,6 +522,227 @@
   <div class="grain" aria-hidden="true"></div>
   <div id="scroll-progress" aria-hidden="true"></div>
 
+  <!-- Brand logo sprite: defined once, referenced by <use> throughout -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true" focusable="false">
+    <defs>
+    <symbol id="l-react" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="2.05" fill="#61DAFB"/>
+      <g fill="none" stroke="#61DAFB" stroke-width="1.1">
+        <ellipse cx="12" cy="12" rx="10.4" ry="3.95"/>
+        <ellipse cx="12" cy="12" rx="10.4" ry="3.95" transform="rotate(60 12 12)"/>
+        <ellipse cx="12" cy="12" rx="10.4" ry="3.95" transform="rotate(120 12 12)"/>
+      </g>
+    </symbol>
+    
+    <symbol id="l-node" viewBox="0 0 24 24">
+      <path d="M12 1.5 21.5 7v10L12 22.5 2.5 17V7z" fill="#5FA04E"/>
+      <path d="M12 5.6 18.4 9.3v5.4L12 18.4 5.6 14.7V9.3z" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".9"/>
+    </symbol>
+    
+    <symbol id="l-js" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="3.2" fill="#F7DF1E"/>
+      <text x="12.4" y="17.6" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" fill="#1a1a1a">JS</text>
+    </symbol>
+    
+    <symbol id="l-css" viewBox="0 0 24 24">
+      <path d="M3.5 2h17l-1.55 17.6L12 22l-6.95-2.4z" fill="#1572B6"/>
+      <path d="M12 4.1v15.9l5.6-1.95L18.85 4.1z" fill="#33A9DC"/>
+      <path d="M7.5 7h9l-.22 2.3H9.85l.16 2.1h6.1l-.62 6.3L12 18.85 8.5 17.7l-.24-2.6h1.93l.12 1.3 1.69.52 1.71-.52.2-2.25H8.05z" fill="#ffffff"/>
+    </symbol>
+    
+    <symbol id="l-angular" viewBox="0 0 24 24">
+      <path d="M12 1.6 2.4 5l1.5 12.6L12 22.4l8.1-4.8L21.6 5z" fill="#DD0031"/>
+      <path d="M12 1.6V22.4l8.1-4.8L21.6 5z" fill="#C3002F"/>
+      <path d="M12 5.3 6.5 17.4h2.07l1.1-2.76h4.63l1.11 2.76h2.07zm1.62 7.65h-3.24L12 9z" fill="#ffffff"/>
+    </symbol>
+    
+    <symbol id="l-flutter" viewBox="0 0 24 24">
+      <path d="M14 1.5 3.4 12.1l3.25 3.25L20.5 1.5z" fill="#47C5FB"/>
+      <path d="M13.9 11.1 8.2 16.8l3.3 3.3 3.25-3.25 5.75-5.75z" fill="#47C5FB"/>
+      <path d="m11.5 20.1 2.45 2.4h6.55L14.75 16.85z" fill="#00569E"/>
+      <path d="m8.2 16.8 3.3-3.3 2.3 2.3-3.25 3.3z" fill="#00B5F8"/>
+    </symbol>
+    
+    <symbol id="l-python" viewBox="0 0 24 24">
+      <path d="M11.9 2c-1.9 0-3.5.2-4.3.6-.95.4-1.25 1.3-1.25 2.3v1.9h5.75v.8H4.25c-1.4 0-2.6.85-3 2.4-.4 1.8-.4 3 0 4.9.37 1.45 1.17 2.45 2.57 2.45h1.9v-2.3c0-1.55 1.3-2.9 2.9-2.9h4.85c1.3 0 2.4-1.1 2.4-2.4V4.9c0-1.3-1.05-2.25-2.35-2.45C12.7 2.1 12.5 2 11.9 2zM8.7 4.1c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z" fill="#3776AB"/>
+      <path d="M12.1 22c1.9 0 3.5-.2 4.3-.6.95-.4 1.25-1.3 1.25-2.3v-1.9h-5.75v-.8h7.85c1.4 0 2.6-.85 3-2.4.4-1.8.4-3 0-4.9-.37-1.45-1.17-2.45-2.57-2.45h-1.9v2.3c0 1.55-1.3 2.9-2.9 2.9h-4.85c-1.3 0-2.4 1.1-2.4 2.4v4.9c0 1.3 1.05 2.25 2.35 2.45.6.1.8.4 1.72.4zM15.3 19.9c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z" fill="#FFD43B"/>
+    </symbol>
+    
+    <symbol id="l-java" viewBox="0 0 24 24">
+      <g stroke="#ED8B00" stroke-width="1.35" fill="none" stroke-linecap="round">
+        <path d="M11.2 2.8c-1.6 1.6.55 2.6 0 4.2"/>
+        <path d="M14.1 4.5c-1.15 1.15.4 1.95 0 2.95"/>
+      </g>
+      <path d="M6.3 10h10v4a3 3 0 0 1-3 3H9.3a3 3 0 0 1-3-3z" fill="#5382A1"/>
+      <path d="M16.6 10.9h.75a1.75 1.75 0 0 1 0 3.5h-.75" fill="none" stroke="#5382A1" stroke-width="1.3"/>
+      <path d="M6.4 19.4c3.5 1.15 7.6 1.15 11.2 0" fill="none" stroke="#ED8B00" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    
+    <symbol id="l-go" viewBox="0 0 24 24">
+      <text x="12" y="16.6" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="700" fill="#00ADD8">Go</text>
+    </symbol>
+    
+    <symbol id="l-cpp" viewBox="0 0 24 24">
+      <path d="M12 1.8 21.2 7v10L12 22.2 2.8 17V7z" fill="#00599C"/>
+      <text x="9.4" y="15.9" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" font-weight="700" fill="#ffffff">C</text>
+      <g stroke="#ffffff" stroke-width="1.15" stroke-linecap="round">
+        <path d="M14.4 10.6v2.5M13.15 11.85h2.5"/>
+        <path d="M18 10.6v2.5M16.75 11.85h2.5"/>
+      </g>
+    </symbol>
+    
+    <symbol id="l-c" viewBox="0 0 24 24">
+      <path d="M12 1.8 21.2 7v10L12 22.2 2.8 17V7z" fill="#659AD2"/>
+      <text x="12" y="16.4" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">C</text>
+    </symbol>
+    
+    <symbol id="l-r" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="11.2" rx="10.6" ry="7.3" fill="#C3C8CC"/>
+      <ellipse cx="12" cy="11.2" rx="5.6" ry="3.4" fill="#ffffff"/>
+      <text x="12" y="15.3" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#276DC3">R</text>
+    </symbol>
+    
+    <symbol id="l-sql" viewBox="0 0 24 24">
+      <path d="M4.5 6v12c0 1.7 3.35 3 7.5 3s7.5-1.3 7.5-3V6z" fill="#00758F"/>
+      <ellipse cx="12" cy="6" rx="7.5" ry="3" fill="#2E9FBA"/>
+      <path d="M4.5 12c0 1.65 3.35 3 7.5 3s7.5-1.35 7.5-3" fill="none" stroke="#cfeaf2" stroke-width="1.1"/>
+    </symbol>
+    
+    <symbol id="l-mongo" viewBox="0 0 24 24">
+      <path d="M12 1.4s4.85 4.05 4.85 9.5c0 4.45-2.95 7.05-4.15 7.85L12 22.6l-.7-3.85c-1.2-.8-4.15-3.4-4.15-7.85C7.15 5.45 12 1.4 12 1.4z" fill="#47A248"/>
+      <path d="M12 1.4v21.2l-.7-3.85c-1.2-.8-4.15-3.4-4.15-7.85C7.15 5.45 12 1.4 12 1.4z" fill="#3F9142"/>
+    </symbol>
+    
+    <symbol id="l-django" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="3.2" fill="#0C4B33"/>
+      <text x="12" y="17" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" fill="#ffffff">dj</text>
+    </symbol>
+    
+    <symbol id="l-fastapi" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.6" fill="#009688"/>
+      <path d="M13 4.4 6.9 13.1h4.35l-.9 6.5 6.75-8.7h-4.35z" fill="#ffffff"/>
+    </symbol>
+    
+    <symbol id="l-express" viewBox="0 0 24 24">
+      <rect width="24" height="24" rx="3.2" fill="#303030"/>
+      <text x="12" y="16.6" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" font-weight="700" fill="#ffffff">ex</text>
+    </symbol>
+    
+    <symbol id="l-docker" viewBox="0 0 24 24">
+      <g fill="#2496ED">
+        <rect x="4.9" y="10" width="3" height="3" rx=".35"/>
+        <rect x="8.5" y="10" width="3" height="3" rx=".35"/>
+        <rect x="12.1" y="10" width="3" height="3" rx=".35"/>
+        <rect x="8.5" y="6.5" width="3" height="3" rx=".35"/>
+        <rect x="12.1" y="6.5" width="3" height="3" rx=".35"/>
+        <path d="M2.3 13.6h18.1c.3 2.2-1.1 5.3-5.3 6.1-3.9.75-8.6-.3-10.6-3-.95-1.3-1.5-2.25-2.2-3.1z"/>
+        <path d="M17.5 9.3c.85-.6 1.7-.6 2.4 0 .3-.9 1-1.25 1.7-1.35-.3 1.15 0 2.05-.55 2.8-.5.65-1.35.85-2.3.6z"/>
+      </g>
+    </symbol>
+    
+    <symbol id="l-azure" viewBox="0 0 24 24">
+      <path d="M8.9 3.2h6L8.6 20.8H2.3z" fill="#2CA3E8"/>
+      <path d="M12.6 3.2h5.1L22 20.8H7.6l7.6-2.7-3.4-4.6z" fill="#0078D4"/>
+    </symbol>
+    
+    <symbol id="l-aws" viewBox="0 0 24 24">
+      <text x="12" y="12.2" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.2" font-weight="700" fill="#FF9900">aws</text>
+      <path d="M3.6 16.6c4.7 2.65 11.5 2.65 16.2.25" fill="none" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="m18.2 15.2 2.1 1.3-1.3 2" fill="none" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    
+    <symbol id="l-linux" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="14.8" rx="5.9" ry="6.9" fill="#1b1b1b"/>
+      <ellipse cx="12" cy="16.2" rx="3.9" ry="5" fill="#ffffff"/>
+      <ellipse cx="12" cy="7.6" rx="4.2" ry="4.8" fill="#1b1b1b"/>
+      <circle cx="10.3" cy="7.1" r="1.5" fill="#ffffff"/>
+      <circle cx="13.7" cy="7.1" r="1.5" fill="#ffffff"/>
+      <circle cx="10.5" cy="7.3" r=".72" fill="#1b1b1b"/>
+      <circle cx="13.5" cy="7.3" r=".72" fill="#1b1b1b"/>
+      <path d="M12 9.2c-1.05 0-1.95.7-1.95 1.3 0 .5.9 1 1.95 1s1.95-.5 1.95-1c0-.6-.9-1.3-1.95-1.3z" fill="#FCC624"/>
+      <path d="M8.5 20.6c-.6.95-2.05 1.35-2.45.6-.3-.6.65-1.4 1.35-2.25zM15.5 20.6c.6.95 2.05 1.35 2.45.6.3-.6-.65-1.4-1.35-2.25z" fill="#FCC624"/>
+    </symbol>
+    
+    <symbol id="l-git" viewBox="0 0 24 24">
+      <rect x="5.4" y="5.4" width="13.2" height="13.2" rx="2.2" fill="#F05032" transform="rotate(45 12 12)"/>
+      <g stroke="#ffffff" stroke-width="1.3" fill="none" stroke-linecap="round">
+        <path d="M9.3 8.9v6.3"/>
+        <path d="M9.3 11.2c0 1.15 1.1 1.7 2.2 1.7h1.6"/>
+      </g>
+      <g fill="#ffffff">
+        <circle cx="9.3" cy="8.1" r="1.5"/>
+        <circle cx="14" cy="12.9" r="1.5"/>
+        <circle cx="9.3" cy="16" r="1.5"/>
+      </g>
+    </symbol>
+    
+    <symbol id="l-opencv" viewBox="0 0 24 24">
+      <circle cx="12" cy="5.9" r="4.1" fill="none" stroke="#E2231A" stroke-width="3"/>
+      <circle cx="6.6" cy="16.4" r="4.1" fill="none" stroke="#5EA82E" stroke-width="3"/>
+      <circle cx="17.4" cy="16.4" r="4.1" fill="none" stroke="#2A5CAA" stroke-width="3"/>
+    </symbol>
+    
+    <symbol id="l-postman" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.6" fill="#FF6C37"/>
+      <path d="M8.5 15.6 15.2 8.9a2.62 2.62 0 0 0-3.7-3.7L7.7 9" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="m7.4 16.7 1.05-.95-1.65-1.6z" fill="#ffffff"/>
+    </symbol>
+    
+    <symbol id="l-powershell" viewBox="0 0 24 24">
+      <rect x="1.4" y="3.6" width="21.2" height="16.8" rx="2.6" fill="#012456"/>
+      <path d="M6.6 8.5 10.6 12l-4 3.5" fill="none" stroke="#5391FE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12.2 15.8h5" stroke="#5391FE" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    
+    <symbol id="l-selenium" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.6" fill="#43B02A"/>
+      <text x="12" y="15.9" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.6" font-weight="700" fill="#ffffff">Se</text>
+    </symbol>
+    
+    <symbol id="l-splunk" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.6" fill="#65A637"/>
+      <path d="M7.9 6.9 15.6 12l-7.7 5.1" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    
+    <symbol id="l-solr" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.6" fill="#D9411E"/>
+      <text x="12" y="16" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">S</text>
+    </symbol>
+    
+    <symbol id="l-api" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10.6" fill="#7C3AED"/>
+      <text x="12" y="16" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#ffffff">{}</text>
+    </symbol>
+    
+    <symbol id="l-ctree" viewBox="0 0 24 24">
+      <g stroke="#A855F7" stroke-width="1.5" stroke-linecap="round">
+        <path d="M7.2 7.6h12M12 12h7.2M9.6 16.4h9.6"/>
+      </g>
+      <circle cx="4.4" cy="7.6" r="2.5" fill="#A855F7"/>
+      <circle cx="9.2" cy="12" r="2.5" fill="#C084FC"/>
+      <circle cx="6.6" cy="16.4" r="2.5" fill="#A855F7"/>
+    </symbol>
+    
+    <symbol id="l-dist" viewBox="0 0 24 24">
+      <g stroke="#A855F7" stroke-width="1.4"><path d="M12 5.6v12.8M12 12H5.6M12 12h6.4"/></g>
+      <circle cx="12" cy="4" r="2.6" fill="#C084FC"/>
+      <circle cx="4" cy="12" r="2.6" fill="#A855F7"/>
+      <circle cx="20" cy="12" r="2.6" fill="#A855F7"/>
+      <circle cx="12" cy="20" r="2.6" fill="#C084FC"/>
+    </symbol>
+    
+    <symbol id="l-cursor" viewBox="0 0 24 24">
+      <path d="M12 2 21 7.2v9.6L12 22l-9-5.2V7.2z" fill="#6E6E73"/>
+      <path d="M12 2v20l9-5.2V7.2z" fill="#A1A1A6"/>
+      <path d="M12 12 21 7.2 12 2 3 7.2z" fill="#D1D1D6"/>
+    </symbol>
+    
+    <symbol id="l-vscode" viewBox="0 0 24 24">
+      <path d="M17.6 2.1 9.95 9.45 5.6 6.1 3.5 7.15l3.65 4.85L3.5 16.85l2.1 1.05 4.35-3.35 7.65 7.35 3.4-1.65V3.75zM17.8 7.3v9.4L11.9 12z" fill="#0065A9"/>
+    </symbol>
+    </defs>
+  </svg>
+
   <!-- Sticky Top Header Bar -->
   <header class="sticky top-0 z-40 border-b border-line/60 bg-page/80 backdrop-blur-xl supports-[backdrop-filter]:bg-page/60">
     <div class="max-w-3xl mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
@@ -587,13 +831,6 @@
 
         <div class="absolute inset-0 bg-gradient-to-t from-page/70 via-transparent to-transparent"></div>
 
-        <!-- Architectural banner watermark -->
-        <div class="absolute right-4 top-4 select-none">
-          <div class="rounded-xl bg-page/70 backdrop-blur-md border border-line px-3 py-2 text-right font-mono text-[10px] sm:text-[11px] space-y-0.5 shadow-sm">
-            <div class="text-purple-400 font-medium">C-Tree DBengine · Solr Migration</div>
-            <div class="text-ink3">70K+ Endpoints · 50% Restore Speedup</div>
-          </div>
-        </div>
       </div>
 
       <!-- Overlapping Circular Avatar + Handwritten Annotation + Quick Status Row -->
@@ -665,10 +902,37 @@
           </div>
         </div>
 
-        <!-- Profile summary (drawn from CV) -->
-        <p class="text-sm sm:text-[15px] text-ink2 leading-relaxed max-w-2xl">
-          Software engineer building <span class="text-ink font-medium">distributed storage and indexing systems</span> — cloud endpoint indexing, playback, and the APIs around them. At Commvault I re-architected endpoint indexing and playback on <strong class="text-purple-300 font-medium">C-Tree DBengine</strong> in place of Apache Solr, cutting restore and browse times by <strong class="text-ink font-medium">50% across 70K+ enterprise laptops</strong>; shipped a self-service RBAC module that removed <strong class="text-ink font-medium">25% of administrator support tickets</strong>; and led RCA on <strong class="text-ink font-medium">56 enterprise-tier escalations</strong> spanning 10+ data agents. IIT Jodhpur, Computer Science ’24.
-        </p>
+        <!-- Profile summary -->
+        <div class="space-y-3 text-sm sm:text-[15px] text-ink2 leading-relaxed max-w-2xl">
+          <p>
+            I'm a software engineer with around <strong class="text-ink font-medium">2.5 years</strong> of experience in high-performance
+            backend systems, distributed architectures, and AI-driven data infrastructure.
+            B.Tech in Computer Science from <strong class="text-ink font-medium">IIT Jodhpur</strong>, reached via All India Rank
+            <strong class="text-ink font-medium">1879</strong> in JEE Main among 1.6 million aspirants.
+          </p>
+          <p>
+            At Commvault I built core backend and storage mechanisms in modern
+            <strong class="text-ink font-medium">C++, Java, Go, and Python</strong>, working on concurrency, I/O bottlenecks, and
+            scalability across enterprise environments. Most notably I re-architected the cloud
+            endpoint indexing pipeline from Apache Solr to <strong class="text-purple-300 font-medium">C-Tree DBengine</strong>, improving
+            browse and restore efficiency by <strong class="text-ink font-medium">50% across 70,000+ enterprise laptops</strong>. I also
+            shipped self-service RBAC modules that removed <strong class="text-ink font-medium">25% of administrator tickets</strong>,
+            implemented network-throttling REST APIs, and held a <strong class="text-ink font-medium">90% platform runtime success rate</strong>
+            through SDK- and browser-based automation while resolving <strong class="text-ink font-medium">56 enterprise-tier escalations</strong>
+            through root-cause analysis.
+          </p>
+          <p>
+            Alongside low-level systems I build data-driven pipelines — drawing on academic research in
+            <strong class="text-ink font-medium">spatio-temporal deep learning</strong>, a Microsoft apprenticeship engineering computer-vision
+            and facial-recognition attendance platforms, and projects in <strong class="text-ink font-medium">FastAPI and Django</strong> that
+            bridge distributed backends with practical AI workflows.
+          </p>
+          <p>
+            Grounded by leadership as batch representative for <strong class="text-ink font-medium">450+ students</strong> and founding secretary
+            of IIT Jodhpur's E-sports club, I bring high agency, meticulous problem-solving, and calm under
+            production pressure.
+          </p>
+        </div>
 
         <!-- Minimal Icon Social / Contact Action Row -->
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -732,75 +996,77 @@
         <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-page to-transparent z-10 pointer-events-none"></div>
 
         <!-- Row 1 -->
-        <div class="marquee-track flex items-center gap-2.5">
-          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ C-Tree DBengine</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ Distributed Indexing</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">C / C++</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Python</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Java</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Go</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Apache Solr</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Microsoft Azure</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">AWS</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Docker</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Linux / Unix</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">REST APIs</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">R</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Postman</span>
+        <div class="marquee-track flex items-center gap-2.5" aria-hidden="true">
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-purple-500/10 border-purple-500/40 text-purple-300 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-ctree"/></svg><span>C-Tree DBengine</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-purple-500/10 border-purple-500/40 text-purple-300 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-dist"/></svg><span>Distributed Indexing</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-cpp"/></svg><span>C / C++</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-c"/></svg><span>C</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-python"/></svg><span>Python</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-java"/></svg><span>Java</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-go"/></svg><span>Go</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-solr"/></svg><span>Apache Solr</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-azure"/></svg><span>Microsoft Azure</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-aws"/></svg><span>AWS</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-docker"/></svg><span>Docker</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-linux"/></svg><span>Linux / Unix</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-api"/></svg><span>REST APIs</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-r"/></svg><span>R</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-postman"/></svg><span>Postman</span></span>
 
-          <!-- Duplicate -->
-          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ C-Tree DBengine</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-300 text-xs font-mono whitespace-nowrap">✦ Distributed Indexing</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">C / C++</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Python</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Java</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Go</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Apache Solr</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Microsoft Azure</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">AWS</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Docker</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Linux / Unix</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">REST APIs</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">R</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Postman</span>
+          <!-- duplicate track for the seamless loop -->
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-purple-500/10 border-purple-500/40 text-purple-300 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-ctree"/></svg><span>C-Tree DBengine</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-purple-500/10 border-purple-500/40 text-purple-300 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-dist"/></svg><span>Distributed Indexing</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-cpp"/></svg><span>C / C++</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-c"/></svg><span>C</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-python"/></svg><span>Python</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-java"/></svg><span>Java</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-go"/></svg><span>Go</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-solr"/></svg><span>Apache Solr</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-azure"/></svg><span>Microsoft Azure</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-aws"/></svg><span>AWS</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-docker"/></svg><span>Docker</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-linux"/></svg><span>Linux / Unix</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-api"/></svg><span>REST APIs</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-r"/></svg><span>R</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-postman"/></svg><span>Postman</span></span>
         </div>
 
-        <!-- Row 2 (Reverse) -->
-        <div class="marquee-track-reverse flex items-center gap-2.5">
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">JavaScript</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">CSS</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">React.js</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Angular</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Flutter</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Node.js</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Express.js</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">FastAPI</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Django</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">SQL / MySQL</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">MongoDB</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-mono whitespace-nowrap">✦ OpenCV &amp; Dlib</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Selenium</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">PowerShell</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Splunk</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Git</span>
+        <!-- Row 2 (reverse) -->
+        <div class="marquee-track-reverse flex items-center gap-2.5" aria-hidden="true">
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-js"/></svg><span>JavaScript</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-css"/></svg><span>CSS</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-react"/></svg><span>React.js</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-angular"/></svg><span>Angular</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-flutter"/></svg><span>Flutter</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-node"/></svg><span>Node.js</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-express"/></svg><span>Express.js</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-fastapi"/></svg><span>FastAPI</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-django"/></svg><span>Django</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-sql"/></svg><span>SQL / MySQL</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-mongo"/></svg><span>MongoDB</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-purple-500/10 border-purple-500/40 text-purple-300 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-opencv"/></svg><span>OpenCV &amp; Dlib</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-selenium"/></svg><span>Selenium</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-powershell"/></svg><span>PowerShell</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-splunk"/></svg><span>Splunk</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-git"/></svg><span>Git</span></span>
 
-          <!-- Duplicate -->
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">JavaScript</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">CSS</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">React.js</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Angular</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Flutter</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Node.js</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Express.js</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">FastAPI</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Django</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">SQL / MySQL</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">MongoDB</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-mono whitespace-nowrap">✦ OpenCV &amp; Dlib</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Selenium</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">PowerShell</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Splunk</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-surface border border-line text-ink2 text-xs font-mono whitespace-nowrap">Git</span>
+          <!-- duplicate track for the seamless loop -->
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-js"/></svg><span>JavaScript</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-css"/></svg><span>CSS</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-react"/></svg><span>React.js</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-angular"/></svg><span>Angular</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-flutter"/></svg><span>Flutter</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-node"/></svg><span>Node.js</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-express"/></svg><span>Express.js</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-fastapi"/></svg><span>FastAPI</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-django"/></svg><span>Django</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-sql"/></svg><span>SQL / MySQL</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-mongo"/></svg><span>MongoDB</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-purple-500/10 border-purple-500/40 text-purple-300 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-opencv"/></svg><span>OpenCV &amp; Dlib</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-selenium"/></svg><span>Selenium</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-powershell"/></svg><span>PowerShell</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-splunk"/></svg><span>Splunk</span></span>
+          <span class="tech-pill px-3 py-1.5 rounded-full border bg-surface border-line text-ink2 text-xs font-mono"><svg class="tech-logo" aria-hidden="true"><use href="#l-git"/></svg><span>Git</span></span>
         </div>
       </div>
     </section>
@@ -1380,31 +1646,31 @@
 
       <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3">
         <div class="editorial-card w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 group">
-          <span class="text-sm font-mono font-bold text-purple-300 group-hover:scale-110 transition-transform">&gt;_</span>
+          <svg class="tool-logo group-hover:scale-110 transition-transform" aria-hidden="true"><use href="#l-cursor"/></svg>
           <span class="text-[11px] font-mono text-ink3">Cursor</span>
         </div>
         <div class="editorial-card w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 group">
-          <span class="text-sm font-mono font-bold text-ink group-hover:scale-110 transition-transform">{ }</span>
+          <svg class="tool-logo group-hover:scale-110 transition-transform" aria-hidden="true"><use href="#l-vscode"/></svg>
           <span class="text-[11px] font-mono text-ink3">VS Code</span>
         </div>
         <div class="editorial-card w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 group">
-          <span class="text-sm font-mono font-bold text-purple-300 group-hover:scale-110 transition-transform">◈</span>
+          <svg class="tool-logo group-hover:scale-110 transition-transform" aria-hidden="true"><use href="#l-docker"/></svg>
           <span class="text-[11px] font-mono text-ink3">Docker</span>
         </div>
         <div class="editorial-card w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 group">
-          <span class="text-sm font-mono font-bold text-ink group-hover:scale-110 transition-transform">△</span>
+          <svg class="tool-logo group-hover:scale-110 transition-transform" aria-hidden="true"><use href="#l-azure"/></svg>
           <span class="text-[11px] font-mono text-ink3">Azure</span>
         </div>
         <div class="editorial-card w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 group">
-          <span class="text-sm font-mono font-bold text-purple-300 group-hover:scale-110 transition-transform">⇄</span>
+          <svg class="tool-logo group-hover:scale-110 transition-transform" aria-hidden="true"><use href="#l-postman"/></svg>
           <span class="text-[11px] font-mono text-ink3">Postman</span>
         </div>
         <div class="editorial-card w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 group">
-          <span class="text-sm font-mono font-bold text-ink group-hover:scale-110 transition-transform">∿</span>
+          <svg class="tool-logo group-hover:scale-110 transition-transform" aria-hidden="true"><use href="#l-splunk"/></svg>
           <span class="text-[11px] font-mono text-ink3">Splunk</span>
         </div>
         <div class="editorial-card w-20 h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 group">
-          <span class="text-sm font-mono font-bold text-purple-300 group-hover:scale-110 transition-transform">⎇</span>
+          <svg class="tool-logo group-hover:scale-110 transition-transform" aria-hidden="true"><use href="#l-git"/></svg>
           <span class="text-[11px] font-mono text-ink3">Git</span>
         </div>
       </div>
@@ -1533,33 +1799,39 @@
 
   <!-- FLOATING BOTTOM DOCK -->
   <nav aria-label="Main navigation" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)]">
-    <div class="h-14 w-max max-w-full rounded-3xl px-2 sm:px-2.5 py-2 flex items-center gap-1.5 sm:gap-2 bg-surface/80 backdrop-blur-xl ring-1 ring-line2/70 shadow-2xl">
+    <div class="h-14 w-max max-w-full rounded-3xl px-1.5 sm:px-2.5 py-2 flex items-center gap-1 sm:gap-2 bg-surface/80 backdrop-blur-xl ring-1 ring-line2/70 shadow-2xl">
       <div class="dock-cell">
-        <a href="#hero" data-dock="hero" aria-label="Home" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+        <a href="#hero" data-dock="hero" aria-label="Home" class="dock-item w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         </a>
         <span class="dock-tip" aria-hidden="true">Home</span>
       </div>
       <div class="dock-cell">
-        <a href="#skills" data-dock="skills" aria-label="Tech Stack" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+        <a href="#skills" data-dock="skills" aria-label="Tech Stack" class="dock-item w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
         </a>
         <span class="dock-tip" aria-hidden="true">Tech Stack</span>
       </div>
       <div class="dock-cell">
-        <a href="#projects" data-dock="projects" aria-label="Projects" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+        <a href="#projects" data-dock="projects" aria-label="Projects" class="dock-item w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
         </a>
         <span class="dock-tip" aria-hidden="true">Projects</span>
       </div>
       <div class="dock-cell">
-        <a href="#experience" data-dock="experience" aria-label="Experience" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+        <a href="resume.pdf" target="_blank" rel="noreferrer" aria-label="Resume (PDF, opens in a new tab)" class="dock-item w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </a>
+        <span class="dock-tip" aria-hidden="true">Resume (PDF)</span>
+      </div>
+      <div class="dock-cell">
+        <a href="#experience" data-dock="experience" aria-label="Experience" class="dock-item w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
         </a>
         <span class="dock-tip" aria-hidden="true">Experience</span>
       </div>
       <div class="dock-cell">
-        <a href="#terminal" data-dock="terminal" aria-label="Terminal" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+        <a href="#terminal" data-dock="terminal" aria-label="Terminal" class="dock-item w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         </a>
         <span class="dock-tip" aria-hidden="true">Terminal</span>
@@ -1573,7 +1845,7 @@
           type="button"
           onclick="toggleTheme()"
           aria-label="Toggle light and dark theme"
-          class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-purple-400 hover:border-purple-500/50 relative"
+          class="dock-item w-8 h-8 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-purple-400 hover:border-purple-500/50 relative"
         >
           <svg class="icon-sun absolute w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="icon-moon absolute w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -1582,9 +1854,10 @@
       </div>
 
       <div class="dock-cell">
-        <a href="#connect" data-dock="connect" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 hover:text-purple-200 text-xs font-mono flex items-center gap-1.5 transition-all whitespace-nowrap">
-          <span>Connect</span>
-          <span>→</span>
+        <a href="#connect" data-dock="connect" aria-label="Connect" class="h-8 sm:h-10 w-8 sm:w-auto px-0 sm:px-3.5 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 hover:text-purple-200 text-xs font-mono flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
+          <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span class="hidden sm:inline">Connect</span>
+          <span class="hidden sm:inline">→</span>
         </a>
         <span class="dock-tip" aria-hidden="true">Email, phone &amp; socials</span>
       </div>
