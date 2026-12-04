@@ -282,6 +282,47 @@
                   border-color .2s ease, background-color .2s ease;
     }
     .dock-item:hover { transform: translateY(-4px) scale(1.12); }
+    /* Hover/focus label above each dock icon. It lives on the wrapper, not
+       the icon, so the icon's hover scale does not stretch the text. */
+    .dock-cell { position: relative; display: flex; }
+    .dock-tip {
+      position: absolute;
+      bottom: calc(100% + 0.6rem);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: .25rem .5rem;
+      border-radius: .5rem;
+      background: rgb(var(--c-surface));
+      border: 1px solid rgb(var(--c-line));
+      color: rgb(var(--c-ink2));
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: .02em;
+      white-space: nowrap;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .dock-tip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -4px;
+      border: 4px solid transparent;
+      border-top-color: rgb(var(--c-line));
+    }
+    .dock-cell:hover .dock-tip,
+    .dock-cell:focus-within .dock-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dock-tip { transition: none; }
+    }
+
     .dock-item.dock-active::after {
       content: '';
       position: absolute;
@@ -624,9 +665,9 @@
           </div>
         </div>
 
-        <!-- Direct Technical Intro (Indexing Mechanisms Highlighted, No Passionate Paragraph) -->
+        <!-- Profile summary (drawn from CV) -->
         <p class="text-sm sm:text-[15px] text-ink2 leading-relaxed max-w-2xl">
-          Focused on <span class="text-ink font-medium">cloud endpoint indexing mechanisms</span> and high-throughput playback engines. Replaced Apache Solr with <strong class="text-purple-300 font-medium">C-Tree DBengine</strong>, accelerating restore performance and browse efficiency by <strong class="text-ink font-medium">50% across 70K+ enterprise laptops</strong>.
+          Software engineer building <span class="text-ink font-medium">distributed storage and indexing systems</span> — cloud endpoint indexing, playback, and the APIs around them. At Commvault I re-architected endpoint indexing and playback on <strong class="text-purple-300 font-medium">C-Tree DBengine</strong> in place of Apache Solr, cutting restore and browse times by <strong class="text-ink font-medium">50% across 70K+ enterprise laptops</strong>; shipped a self-service RBAC module that removed <strong class="text-ink font-medium">25% of administrator support tickets</strong>; and led RCA on <strong class="text-ink font-medium">56 enterprise-tier escalations</strong> spanning 10+ data agents. IIT Jodhpur, Computer Science ’24.
         </p>
 
         <!-- Minimal Icon Social / Contact Action Row -->
@@ -1493,40 +1534,60 @@
   <!-- FLOATING BOTTOM DOCK -->
   <nav aria-label="Main navigation" class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-1.5rem)]">
     <div class="h-14 w-max max-w-full rounded-3xl px-2 sm:px-2.5 py-2 flex items-center gap-1.5 sm:gap-2 bg-surface/80 backdrop-blur-xl ring-1 ring-line2/70 shadow-2xl">
-      <a href="#hero" data-dock="hero" title="Home" aria-label="Home" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-      </a>
-      <a href="#skills" data-dock="skills" title="Tech Stack" aria-label="Tech Stack" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-      </a>
-      <a href="#projects" data-dock="projects" title="Projects" aria-label="Projects" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-      </a>
-      <a href="#experience" data-dock="experience" title="Experience" aria-label="Experience" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-      </a>
-      <a href="#terminal" data-dock="terminal" title="Terminal" aria-label="Terminal" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-      </a>
+      <div class="dock-cell">
+        <a href="#hero" data-dock="hero" aria-label="Home" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </a>
+        <span class="dock-tip" aria-hidden="true">Home</span>
+      </div>
+      <div class="dock-cell">
+        <a href="#skills" data-dock="skills" aria-label="Tech Stack" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </a>
+        <span class="dock-tip" aria-hidden="true">Tech Stack</span>
+      </div>
+      <div class="dock-cell">
+        <a href="#projects" data-dock="projects" aria-label="Projects" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+        </a>
+        <span class="dock-tip" aria-hidden="true">Projects</span>
+      </div>
+      <div class="dock-cell">
+        <a href="#experience" data-dock="experience" aria-label="Experience" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </a>
+        <span class="dock-tip" aria-hidden="true">Experience</span>
+      </div>
+      <div class="dock-cell">
+        <a href="#terminal" data-dock="terminal" aria-label="Terminal" class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-ink2 hover:text-purple-400 hover:border-purple-500/50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </a>
+        <span class="dock-tip" aria-hidden="true">Terminal</span>
+      </div>
 
       <div class="w-px h-6 bg-line2 mx-0.5"></div>
 
       <!-- Theme switch (mirrors the one in the header) -->
-      <button
-        type="button"
-        onclick="toggleTheme()"
-        aria-label="Toggle light and dark theme"
-        title="Toggle theme"
-        class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-purple-400 hover:border-purple-500/50 relative"
-      >
-        <svg class="icon-sun absolute w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icon-moon absolute w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      </button>
+      <div class="dock-cell">
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Toggle light and dark theme"
+          class="dock-item w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-raise/70 border border-line2/60 flex items-center justify-center text-purple-400 hover:border-purple-500/50 relative"
+        >
+          <svg class="icon-sun absolute w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon absolute w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <span class="dock-tip" aria-hidden="true">Theme</span>
+      </div>
 
-      <a href="#connect" data-dock="connect" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 hover:text-purple-200 text-xs font-mono flex items-center gap-1.5 transition-all whitespace-nowrap">
-        <span>Connect</span>
-        <span>→</span>
-      </a>
+      <div class="dock-cell">
+        <a href="#connect" data-dock="connect" class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-2xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 hover:text-purple-200 text-xs font-mono flex items-center gap-1.5 transition-all whitespace-nowrap">
+          <span>Connect</span>
+          <span>→</span>
+        </a>
+        <span class="dock-tip" aria-hidden="true">Email, phone &amp; socials</span>
+      </div>
     </div>
   </nav>
 
